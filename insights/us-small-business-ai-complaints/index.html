@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What US Small Businesses Complain About Most with AI · MetroIQ Insights</title>
+  <meta name="description" content="Interactive analysis of 7,387 US small-business interviews and 1,662 failure stories from Anthropic's 'Your thoughts on AI' public transcripts dataset." />
+
+  <!-- Open Graph / X (Twitter) Card -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="MetroIQ Insights" />
+  <meta property="og:title" content="What US Small Businesses Complain About Most with AI" />
+  <meta property="og:description" content="Interactive analysis of 7,387 US small-business interviews (1,662 failure stories) from Anthropic's 'Your thoughts on AI' dataset: retries, broken work, hallucinations, AI slop &amp; sycophancy." />
+  <meta property="og:url" content="https://metro-iq.github.io/insights/us-small-business-ai-complaints/" />
+  <meta property="og:image" content="https://metro-iq.github.io/insights/us-small-business-ai-complaints/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="What US Small Businesses Complain About Most with AI" />
+  <meta name="twitter:description" content="7,387 US small-business interviews analyzed from Anthropic's 'Your thoughts on AI' dataset. Explore top failures, workflow heatmap, trust red lines &amp; verbatim owner quotes." />
+  <meta name="twitter:image" content="https://metro-iq.github.io/insights/us-small-business-ai-complaints/og-image.png" />
+
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --subtle: #f3f1ec;
+      --border: #e4e0d8;
+      --border-soft: #edeae3;
+      --text: #18181b;
+      --muted: #57534e;
+      --primary: #c2410c;
+      --primary-fg: #ffffff;
+      --chart-1: #c2410c;
+      --chart-2: #0f766e;
+      --chart-3: #4f46e5;
+      --chart-4: #b45309;
+      --chart-5: #be123c;
+      --chart-6: #7c3aed;
+      --danger: #b91c1c;
+      --success: #15803d;
+      --shadow: 0 1px 2px rgba(24, 24, 27, 0.05);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c0e13;
+      --surface: #141821;
+      --subtle: #1b2130;
+      --border: #283044;
+      --border-soft: #212838;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --primary: #fb923c;
+      --primary-fg: #0c0e13;
+      --chart-1: #fb923c;
+      --chart-2: #2dd4bf;
+      --chart-3: #818cf8;
+      --chart-4: #fbbf24;
+      --chart-5: #fb7185;
+      --chart-6: #c084fc;
+      --danger: #f87171;
+      --success: #4ade80;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font: inherit; color: inherit; cursor: pointer; background: none; border: none; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 24px 20px 56px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .muted { color: var(--muted); }
+    .hidden { display: none !important; }
+
+    /* Top bar */
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--text); }
+    .brand-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--primary); display: inline-block; }
+    .brand-sep { color: var(--muted); font-weight: 400; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 500;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: var(--subtle); text-decoration: none; }
+    .btn-primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .btn-primary:hover { opacity: 0.92; background: var(--primary); }
+
+    /* Hero */
+    .hero { margin-bottom: 22px; }
+    .hero-eyebrow { font-size: 12px; font-weight: 600; color: var(--primary); letter-spacing: 0.02em; margin-bottom: 6px; }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(22px, 3.2vw, 32px); line-height: 1.18; letter-spacing: -0.02em; }
+    .hero p { margin: 0; max-width: 780px; color: var(--muted); font-size: 14px; }
+    .code-pill {
+      display: inline-block; padding: 1px 6px; border-radius: 6px; font-size: 12px;
+      background: var(--subtle); border: 1px solid var(--border); color: var(--text);
+    }
+
+    /* KPI Grid */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px; box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .kpi-val { font-size: 24px; font-weight: 700; line-height: 1.2; margin-bottom: 4px; }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+
+    /* Tabs */
+    .tabs {
+      display: flex; gap: 4px; overflow-x: auto; white-space: nowrap;
+      border-bottom: 1px solid var(--border); margin-bottom: 20px;
+    }
+    .tab-btn {
+      padding: 10px 14px; font-size: 13px; font-weight: 600; color: var(--muted);
+      border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color 0.15s, border-color 0.15s;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { color: var(--text); border-bottom-color: var(--primary); }
+
+    /* Layouts */
+    .grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+    .col-8 { grid-column: span 8; min-width: 0; }
+    .col-4 { grid-column: span 4; min-width: 0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+    .panel-head {
+      display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+      gap: 12px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border-soft);
+    }
+    .panel-head h2 { margin: 0 0 2px; font-size: 16px; font-weight: 700; }
+    .panel-head p { margin: 0; font-size: 12px; color: var(--muted); }
+
+    /* Segmented controls */
+    .seg-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .seg {
+      display: inline-flex; padding: 3px; border-radius: 8px;
+      background: var(--subtle); border: 1px solid var(--border); font-size: 12px;
+    }
+    .seg button {
+      padding: 4px 10px; border-radius: 6px; font-weight: 500; color: var(--muted); transition: all 0.15s;
+    }
+    .seg button.active { background: var(--primary); color: var(--primary-fg); }
+
+    /* Interactive Bars */
+    .bar-list { display: flex; flex-direction: column; gap: 6px; }
+    .bar-row {
+      width: 100%; text-align: left; display: block; padding: 9px 10px; border-radius: 9px;
+      border: 1px solid transparent; transition: background 0.15s, border-color 0.15s;
+    }
+    .bar-row:hover { background: var(--subtle); }
+    .bar-row.selected { background: var(--subtle); border-color: var(--primary); }
+    .bar-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 13px; margin-bottom: 6px; }
+    .bar-label { font-weight: 600; display: inline-flex; gap: 6px; align-items: baseline; }
+    .bar-stats { display: inline-flex; gap: 8px; font-size: 12px; align-items: baseline; }
+    .track { position: relative; width: 100%; height: 9px; border-radius: 999px; background: var(--border); }
+    .fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+    .baseline-mark {
+      position: absolute; top: -3px; bottom: -3px; width: 2px; border-radius: 1px;
+      background: var(--text); opacity: 0.78;
+    }
+    .legend {
+      display: flex; flex-wrap: wrap; gap: 16px; margin-top: 14px; padding-top: 12px;
+      border-top: 1px solid var(--border-soft); font-size: 12px; color: var(--muted);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 12px; height: 8px; border-radius: 2px; display: inline-block; }
+    .swatch-line { width: 2px; height: 12px; background: var(--text); display: inline-block; }
+
+    /* Inspector */
+    .badge {
+      display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 6px;
+      background: var(--subtle); border: 1px solid var(--border); color: var(--muted); font-weight: 500;
+    }
+    .quote-box {
+      margin-top: 12px; padding: 12px 14px; border-radius: 8px;
+      background: var(--subtle); border-left: 3px solid var(--primary);
+    }
+    .quote-box p { margin: 0 0 6px; font-size: 13px; font-style: italic; line-height: 1.5; }
+    .quote-box .qid { font-size: 12px; color: var(--muted); }
+    .lift-list { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-direction: column; gap: 10px; font-size: 12px; }
+    .lift-list li { display: flex; gap: 8px; align-items: flex-start; line-height: 1.45; }
+    .lift-num { font-weight: 700; min-width: 48px; }
+
+    /* Mini cards */
+    .mini-card {
+      background: var(--subtle); border: 1px solid var(--border-soft);
+      border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .mini-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12px; }
+    .mini-track { height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .mini-fill { height: 100%; border-radius: 999px; background: var(--chart-1); }
+
+    /* Heatmap table */
+    .table-wrap { overflow-x: auto; }
+    table.hm { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 12px; }
+    table.hm th {
+      text-align: center; padding: 8px 6px; font-weight: 600; color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+    table.hm th:first-child { text-align: left; padding-left: 4px; }
+    table.hm th:nth-child(2) { text-align: right; }
+    table.hm tbody tr { border-bottom: 1px solid var(--border-soft); cursor: pointer; transition: background 0.12s; }
+    table.hm tbody tr:hover, table.hm tbody tr.selected { background: var(--subtle); }
+    table.hm td { padding: 6px; }
+    table.hm td:first-child { font-weight: 600; white-space: nowrap; padding-left: 4px; }
+    table.hm td:nth-child(2) { text-align: right; color: var(--muted); }
+    .hm-cell { border-radius: 6px; padding: 7px 4px; text-align: center; font-weight: 600; }
+    .drilldown {
+      margin-top: 16px; padding: 16px; border-radius: 10px;
+      background: var(--subtle); border: 1px solid var(--border-soft);
+    }
+
+    /* Chips & Quotes */
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+      border-radius: 999px; font-size: 12px; background: var(--subtle); border: 1px solid var(--border);
+    }
+    .filter-pill {
+      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 500;
+      background: var(--subtle); border: 1px solid var(--border); color: var(--muted); transition: all 0.15s;
+    }
+    .filter-pill:hover { color: var(--text); }
+    .filter-pill.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .quote-card {
+      background: var(--subtle); border: 1px solid var(--border-soft); border-radius: 10px;
+      padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .quote-card p { margin: 0; font-size: 13px; font-style: italic; line-height: 1.55; }
+
+    /* Footer */
+    footer {
+      margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 12px; color: var(--muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-12 { grid-template-columns: 1fr; }
+      .col-8, .col-4 { grid-column: span 1; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Top Navigation -->
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <a href="../../" style="color:var(--text);">MetroIQ</a>
+        <span class="brand-sep">/</span>
+        <a href="../" style="color:var(--muted);">Insights</a>
+      </div>
+      <div class="actions">
+        <button id="theme-toggle" class="btn" type="button" aria-label="Toggle color theme">Theme</button>
+        <button id="copy-link" class="btn" type="button">Copy link</button>
+        <a id="share-x" class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="#">Share on X</a>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="hero">
+      <div class="hero-eyebrow">ANTHROPIC "YOUR THOUGHTS ON AI" (DEC 2026) · UNITED STATES COHORT</div>
+      <h1>What US Small Businesses Complain About Most with AI</h1>
+      <p>
+        Interactive analysis of all <strong style="color:var(--text);">7,387 US interviews</strong> tagged
+        <span class="code-pill mono">Business and careers &gt; Running a small business</span>
+        (plus 150 text-only mentions) out of 32,003 US and 187,098 global public transcripts.
+        Multi-label taxonomy: percentages per cohort can sum above 100%.
+      </p>
+    </header>
+
+    <!-- KPI Funnel Cards -->
+    <section class="kpi-grid">
+      <div class="card">
+        <div class="kpi-label">US Interviews Analyzed</div>
+        <div class="kpi-val mono">32,003</div>
+        <div class="kpi-sub">17.1% of 187,098 global</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">US Small Business Cohort</div>
+        <div class="kpi-val mono" style="color:var(--primary);">7,387</div>
+        <div class="kpi-sub">23.1% of US (+150 text-only)</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">SB-Specific Failure Stories</div>
+        <div class="kpi-val mono">1,662</div>
+        <div class="kpi-sub">1,641 tagged "What went wrong"</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">#1 Specific Complaint</div>
+        <div class="kpi-val mono">26.6%</div>
+        <div class="kpi-sub">Wasted time on retries (437)</div>
+      </div>
+    </section>
+
+    <!-- Tabs -->
+    <nav class="tabs" role="tablist">
+      <button data-tab="complaints" class="tab-btn active" type="button">1. Top Complaints</button>
+      <button data-tab="heatmap" class="tab-btn" type="button">2. Workflow × Failure Matrix</button>
+      <button data-tab="trust" class="tab-btn" type="button">3. Trust Red Lines &amp; Requests</button>
+      <button data-tab="quotes" class="tab-btn" type="button">4. Voice of Owners (Quotes)</button>
+    </nav>
+
+    <!-- TAB 1: TOP COMPLAINTS -->
+    <section id="tab-complaints" class="tab-panel stack">
+      <div class="grid-12">
+        <div class="col-8 card">
+          <div class="panel-head">
+            <div>
+              <h2>What Went Wrong in Small Business AI Use</h2>
+              <p>Click any bar to inspect a verbatim US small-business owner quote &amp; lift vs. all failures reported by SB owners (n = 6,030)</p>
+            </div>
+            <div class="seg-group">
+              <div class="seg">
+                <button id="lvl-2" type="button" class="active">Specific (L2)</button>
+                <button id="lvl-1" type="button">Broad (L1)</button>
+              </div>
+              <div class="seg">
+                <button id="scope-wsb" type="button" class="active">SB Failures (1,641)</button>
+                <button id="scope-main" type="button">Main SB Only (719)</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="complaint-bars" class="bar-list"></div>
+
+          <div class="legend">
+            <span class="legend-item"><span class="swatch" style="background:var(--chart-1);"></span> Selected cohort %</span>
+            <span class="legend-item"><span class="swatch-line"></span> Baseline: all failures by US SB owners (n = 6,030)</span>
+          </div>
+        </div>
+
+        <div class="col-4 stack">
+          <div id="complaint-inspector" class="card"></div>
+
+          <div class="card">
+            <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--muted);">
+              Why Small-Business Failures Spike
+            </div>
+            <ul class="lift-list">
+              <li>
+                <span class="lift-num mono" style="color:var(--chart-1);">+8.4pp</span>
+                <span><strong>Not following the request</strong> (39.4% vs 31.0%): multi-step client &amp; ops work exposes drifting and unstated business context.</span>
+              </li>
+              <li>
+                <span class="lift-num mono" style="color:var(--chart-2);">+7.4pp</span>
+                <span><strong>Poor or broken work</strong> (42.0% vs 34.6%): owners without an IT or marketing team bear the full cost of broken sites and "AI slop."</span>
+              </li>
+              <li>
+                <span class="lift-num mono" style="color:var(--chart-5);">+3.4pp</span>
+                <span><strong>Unchecked client errors</strong> (11.7% vs 8.3%): mistakes ship straight to customers (wrong prices, addresses, CMAs, unapproved emails).</span>
+              </li>
+              <li>
+                <span class="lift-num mono" style="color:var(--chart-6);">+5.0pp</span>
+                <span><strong>Sycophancy in main SB failures</strong> (13.1% vs 8.1%): solo founders use AI as a sounding board and get overly bullish validation.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="panel-head" style="margin-bottom:12px;">
+          <div>
+            <h2>Where Small-Business Failures Concentrate by Domain</h2>
+            <p>Co-occurring domain tags inside small-business failure reports (n = 1,662)</p>
+          </div>
+        </div>
+        <div id="usecase-compare" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: WORKFLOW HEATMAP -->
+    <section id="tab-heatmap" class="tab-panel hidden stack">
+      <div class="card">
+        <div class="panel-head">
+          <div>
+            <h2>Failure Profile by Small-Business Workflow</h2>
+            <p>% of US small-business failure stories in each workflow experiencing each Level-1 complaint category. Click any row to drill down.</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);">
+            <span>Low</span>
+            <div style="display:flex;width:96px;height:12px;border-radius:4px;overflow:hidden;border:1px solid var(--border);">
+              <span style="flex:1;background:color-mix(in srgb, var(--chart-1) 14%, transparent);"></span>
+              <span style="flex:1;background:color-mix(in srgb, var(--chart-1) 32%, transparent);"></span>
+              <span style="flex:1;background:color-mix(in srgb, var(--chart-1) 52%, transparent);"></span>
+              <span style="flex:1;background:color-mix(in srgb, var(--chart-1) 74%, transparent);"></span>
+              <span style="flex:1;background:var(--chart-1);"></span>
+            </div>
+            <span>55%+</span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="hm">
+            <thead>
+              <tr>
+                <th>Small-Business Workflow</th>
+                <th>n</th>
+                <th>Poor / Broken</th>
+                <th>Not Following</th>
+                <th>Lost Time</th>
+                <th>False Info</th>
+                <th>Harm to Others</th>
+                <th>Bad Tone / Bias</th>
+                <th>Jobs &amp; Rep.</th>
+              </tr>
+            </thead>
+            <tbody id="heatmap-body"></tbody>
+          </table>
+        </div>
+
+        <div id="workflow-drilldown" class="drilldown"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TRUST RED LINES & REQUESTS -->
+    <section id="tab-trust" class="tab-panel hidden stack">
+      <div class="grid-2">
+        <div class="card">
+          <div class="panel-head">
+            <div>
+              <h2>Where US Small Businesses Draw the Line</h2>
+              <p>"What they won't use AI for, or are uneasy about" (n = 5,373 tagged US SB interviews)</p>
+            </div>
+          </div>
+          <div id="uneasy-bars" class="bar-list" style="gap:10px;"></div>
+          <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border-soft);">
+            <div style="font-size:12px;font-weight:700;">Top Specific Holdbacks (Level 2)</div>
+            <div id="uneasy-chips" class="chips"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="panel-head">
+            <div>
+              <h2>What US Small Businesses Want Anthropic to Fix</h2>
+              <p>"What they'd want Anthropic to do" (n = 6,709 tagged US SB interviews)</p>
+            </div>
+          </div>
+          <div id="anthropic-bars" class="bar-list" style="gap:10px;"></div>
+          <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border-soft);">
+            <div style="font-size:12px;font-weight:700;">Most Requested Concrete Actions (Level 2)</div>
+            <div id="anthropic-chips" class="chips"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="panel-head" style="margin-bottom:12px;">
+          <div>
+            <h2>Beyond Bugs: The Structural &amp; Economic Squeeze on Small Businesses</h2>
+            <p>Recurring strategic frustrations across the full 7,387 US small-business cohort</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="mini-card">
+            <strong style="font-size:13px;">Pricing &amp; Usage Caps (20.2% mention)</strong>
+            <span class="muted" style="font-size:12px;">515 US SB respondents ask Anthropic to <strong>lower prices</strong> (7.7%) and 332 to <strong>raise usage limits</strong> (4.9%). Owners worry better-funded rivals compound their AI edge while solo operators hit mid-task paywalls.</span>
+          </div>
+          <div class="mini-card">
+            <strong style="font-size:13px;">Client Confidentiality &amp; IP (31.7% hold back)</strong>
+            <span class="muted" style="font-size:12px;">1,704 withhold private data—including 607 refusing bank/card info and 298 withholding confidential client docs over fears of leaks or competitors training on their strategic edge.</span>
+          </div>
+          <div class="mini-card">
+            <strong style="font-size:13px;">Commoditization &amp; Client Stigma (12.4%)</strong>
+            <span class="muted" style="font-size:12px;">Small agencies report shrinking deal flow and AI-saturated niches, while AI search summaries siphon traffic. Meanwhile, 6.8% face client pushback when outreach or proposals feel "AI-made."</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: QUOTES -->
+    <section id="tab-quotes" class="tab-panel hidden stack">
+      <div class="card">
+        <div class="panel-head">
+          <div>
+            <h2>Verbatim Quotes from US Small-Business Owners</h2>
+            <p>Curated excerpts from public English US transcripts (zero content warnings; interview IDs preserved)</p>
+          </div>
+          <div id="quote-count-label" class="mono muted" style="font-size:12px;"></div>
+        </div>
+
+        <div id="quote-filters" class="chips" style="margin-bottom:16px;"></div>
+        <div id="quotes-grid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- CC BY 4.0 Attribution Footer -->
+    <footer>
+      <div>
+        Analysis &amp; visualization by <strong>MetroIQ</strong>. Independent slice of US small-business interviews (filtered &amp; aggregated from Anthropic's public transcripts).
+      </div>
+      <div>
+        Data: Anthropic, <a href="https://institute.anthropic.com/your-thoughts-on-ai/" target="_blank" rel="noopener noreferrer"><em>Your thoughts on AI</em></a> (Dec 2026), licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Theme management
+    const rootEl = document.documentElement;
+    const savedTheme = localStorage.getItem("metroiq-theme");
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    function setTheme(t) {
+      rootEl.setAttribute("data-theme", t);
+      localStorage.setItem("metroiq-theme", t);
+      document.getElementById("theme-toggle").textContent = t === "dark" ? "Light mode" : "Dark mode";
+    }
+    setTheme(savedTheme || (prefersDark ? "dark" : "light"));
+    document.getElementById("theme-toggle").onclick = () => {
+      setTheme(rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    };
+
+    // Share & Copy
+    const pageUrl = "https://metro-iq.github.io/insights/us-small-business-ai-complaints/";
+    const shareText = "Analyzed 7,387 US small-business interviews from Anthropic's 'Your thoughts on AI' dataset. Biggest complaints: wasted time on retries (26.6%), broken work (24.9%), hallucinations (22.1%, spiking to 55.1% in tax/money/legal), AI slop & yes-man sycophancy.";
+    document.getElementById("share-x").href =
+      "https://x.com/intent/tweet?text=" + encodeURIComponent(shareText) + "&url=" + encodeURIComponent(pageUrl);
+    document.getElementById("copy-link").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        const b = document.getElementById("copy-link");
+        b.textContent = "Copied!";
+        setTimeout(() => { b.textContent = "Copy link"; }, 1800);
+      } catch (e) {}
+    };
+
+    // ===================== VERIFIED DATASET NUMBERS =====================
+    const L2_COMPLAINTS = [
+      {
+        key: "retries", label: "Wasted time on retries", parent: "Lost time and access",
+        wsbPct: 26.6, wsbN: 437, mainPct: 26.4, mainN: 190, cohortPct: 22.0, color: "var(--chart-1)",
+        summary: "The #1 specific complaint. Owners spend hours babysitting, re-prompting, or debugging AI outputs when doing it manually would have been faster.",
+        quoteId: "r1-311de4n3",
+        quote: "I connected it to my email marketing platform to help create a welcome automation for my customers, it said the coupon I created wasn't there but I knew it was... I essentially had to babysit the AI the whole time when it would have been faster to just do it myself."
+      },
+      {
+        key: "broken", label: "Broken or failed results", parent: "Poor or broken work",
+        wsbPct: 24.9, wsbN: 409, mainPct: 22.8, mainN: 164, cohortPct: 20.0, color: "var(--chart-1)",
+        summary: "Unusable deliverables — broken websites, faulty automations, non-working scripts, or bad migrations that directly cost paying clients.",
+        quoteId: "r1-1otn321p",
+        quote: "AI made some significant errors on a very high-stakes project I was working on recently. I was migrating between two different tech platforms, and it gave me a few pieces of bad information that cost me paying clients."
+      },
+      {
+        key: "false", label: "False information (hallucinations)", parent: "False information",
+        wsbPct: 22.1, wsbN: 362, mainPct: 27.0, mainN: 194, cohortPct: 21.1, color: "var(--chart-2)",
+        summary: "Fabricated facts, bad sales-tax/regulatory guidance, and inaccurate pricing estimates. #1 failure in Main-SB stories (27.0%) and Money & Admin (55.1%).",
+        quoteId: "r1-0sbeppw9",
+        quote: "I used it to help create a CMA for a real estate listing and it sent back a very inaccurate estimate that was shared with the client and ended up costing money."
+      },
+      {
+        key: "drifting", label: "Losing track or drifting", parent: "Not following the request",
+        wsbPct: 16.8, wsbN: 276, mainPct: 17.2, mainN: 124, cohortPct: 12.8, color: "var(--chart-3)",
+        summary: "Over multi-turn business plans, codebases, or brand projects, AI loses context, forgets earlier constraints, or mutates designs unexpectedly.",
+        quoteId: "r1-4gtue020",
+        quote: "One time when I asked it to create another version of the business plan, it created a very long plan and seemed to forget everything we had been working on prior."
+      },
+      {
+        key: "ignoring", label: "Ignoring instructions", parent: "Not following the request",
+        wsbPct: 16.4, wsbN: 269, mainPct: 14.5, mainN: 104, cohortPct: 14.0, color: "var(--chart-3)",
+        summary: "Ignoring explicit rules, repeating rejected suggestions, inserting unrequested terms in proposals, or acting autonomously without permission.",
+        quoteId: "r1-3678wlhx",
+        quote: "It emailed people without my permission that were potential customers and it was at 2 am on Labor Day weekend which was weird and I didn't want those emails sent."
+      },
+      {
+        key: "generic", label: "Shallow or generic output ('AI slop')", parent: "Poor or broken work",
+        wsbPct: 15.2, wsbN: 250, mainPct: 14.5, mainN: 104, cohortPct: 11.6, color: "var(--chart-4)",
+        summary: "Cookie-cutter copy, robotic outreach emails, and bland websites/posters that dilute brand differentiation — spikes to 33.0% in Writing & Docs.",
+        quoteId: "r1-1up2ld24",
+        quote: "Marketing content is pretty AI slop by default. I need to customize the heck out of it to make it write authentic and useful content."
+      },
+      {
+        key: "assumptions", label: "Unstated assumptions", parent: "Not following the request",
+        wsbPct: 13.3, wsbN: 219, mainPct: 15.2, mainN: 109, cohortPct: 9.3, color: "var(--chart-4)",
+        summary: "AI fills gaps with wrong enterprise defaults, wrong timezones, or non-compliant local business assumptions instead of asking clarifying questions.",
+        quoteId: "r1-40gw7rmk",
+        quote: "We do all our reporting in America/Denver timezone but our vendors store in UTC so we had some reporting mismatches early on due to definition assumptions."
+      },
+      {
+        key: "unchecked", label: "Errors passed on unchecked", parent: "Harm to others",
+        wsbPct: 11.7, wsbN: 192, mainPct: 13.2, mainN: 95, cohortPct: 8.3, color: "var(--chart-5)",
+        summary: "Mistakes that slip past busy owners straight to customers — wrong discounts, wrong addresses, faulty proposals, or embarrassing client emails.",
+        quoteId: "r1-1vil1n5m",
+        quote: "There's been some instances where marketing materials went out without proper proofreading and it was a bit of a disaster. Wrong discounts. Wrong address. Wrong business information in general."
+      },
+      {
+        key: "flattery", label: "Flattery or bias (sycophancy)", parent: "Bad judgment or tone",
+        wsbPct: 10.0, wsbN: 164, mainPct: 13.1, mainN: 94, cohortPct: 8.1, color: "var(--chart-6)",
+        summary: "'Yes-man' validation that overhypes weak business ideas, skips local market realities, and leads solo founders into costly detours.",
+        quoteId: "r1-0zre96gc",
+        quote: "AI can hallucinate and try to please rather than being real... I was misguided with a few business ideas, which led me to waste working on the wrong idea for 5 months."
+      },
+      {
+        key: "stigma", label: "Stigma or pressure from others", parent: "Harm to jobs and reputation",
+        wsbPct: 6.8, wsbN: 111, mainPct: 6.4, mainN: 46, cohortPct: 5.5, color: "var(--chart-5)",
+        summary: "Prospects, clients, and communities spotting AI-generated cold emails, flyers, or proposal art and reacting negatively or losing trust.",
+        quoteId: "r1-84s2nl4k",
+        quote: "I leaned on it to help me draft emails, especially cold outreach... People started catching on and it made the success rate not as high because it just didn't feel very human."
+      },
+      {
+        key: "lostwork", label: "Lost jobs or work", parent: "Harm to jobs and reputation",
+        wsbPct: 6.6, wsbN: 108, mainPct: 3.6, mainN: 26, cohortPct: 7.0, color: "var(--chart-5)",
+        summary: "Direct revenue pressure: AI search summaries draining website traffic, clients shrinking agency budgets, and hyper-saturated SaaS niches.",
+        quoteId: "r1-397hq45y",
+        quote: "AI has made things worse for my business, which is software contracting (agency). It has made deal flow slow, budgets shrink, and this has caused layoffs in our company."
+      },
+      {
+        key: "destroying", label: "Destroying existing work", parent: "Poor or broken work",
+        wsbPct: 5.7, wsbN: 93, mainPct: 3.9, mainN: 28, cohortPct: 5.6, color: "var(--chart-1)",
+        summary: "Crashing live sites, breaking inventory systems, failing backups, or overwriting prior work — concentrated heavily in Software & Automation (14.7%).",
+        quoteId: "r1-5ddx2plg",
+        quote: "Claude took me down a rathole until 2:00am only to realize it had been working off memory and assumptions and not verified facts which broke our website and inventory system."
+      },
+      {
+        key: "capped", label: "Tool unavailable or capped", parent: "Lost time and access",
+        wsbPct: 3.0, wsbN: 49, mainPct: 1.4, mainN: 10, cohortPct: 3.4, color: "var(--chart-6)",
+        summary: "Mid-project usage limits, sudden throttling, or outages interrupting active business workflows.",
+        quoteId: "r1-0197i36w",
+        quote: "Usage limits are my biggest struggle. I can't pay for a ton of usage so my ability to leverage AI is capped while those with deeper pockets compound their advantage."
+      }
+    ];
+
+    const L1_COMPLAINTS = [
+      {
+        key: "l1-poor", label: "Poor or broken work", parent: "Level 1 Category",
+        wsbPct: 42.0, wsbN: 689, mainPct: 38.1, mainN: 274, cohortPct: 34.6, color: "var(--chart-1)",
+        summary: "Broken/failed results (24.9%), shallow/generic 'AI slop' (15.2%), and destroying existing work (5.7%). +7.4pp higher in SB failures than overall SB-owner failures.",
+        quoteId: "r1-5ddx2plg",
+        quote: "Claude took me down a rathole until 2:00am... working off memory and assumptions and not verified facts which broke our website and inventory system."
+      },
+      {
+        key: "l1-notfollow", label: "Not following the request", parent: "Level 1 Category",
+        wsbPct: 39.4, wsbN: 647, mainPct: 40.3, mainN: 290, cohortPct: 31.0, color: "var(--chart-2)",
+        summary: "Losing track/drifting (16.8%), ignoring instructions (16.4%), and unstated assumptions (13.3%). Biggest positive lift (+8.4pp) for small business, and #1 in Main-SB stories (40.3%).",
+        quoteId: "r1-3678wlhx",
+        quote: "It emailed people without my permission that were potential customers and it was at 2 am on Labor Day weekend."
+      },
+      {
+        key: "l1-time", label: "Lost time and access", parent: "Level 1 Category",
+        wsbPct: 28.8, wsbN: 473, mainPct: 27.7, mainN: 199, cohortPct: 25.5, color: "var(--chart-3)",
+        summary: "Wasted time on retries (26.6%), tool unavailable or capped (3.0%), and inability to reach a human (0.8%).",
+        quoteId: "r1-311de4n3",
+        quote: "I essentially had to babysit the AI the whole time when it would have been faster to just do it myself."
+      },
+      {
+        key: "l1-false", label: "False information", parent: "Level 1 Category",
+        wsbPct: 22.1, wsbN: 362, mainPct: 27.0, mainN: 194, cohortPct: 21.1, color: "var(--chart-4)",
+        summary: "Hallucinated tax rules, fabricated stats, inaccurate real-estate comps, and non-compliant regulatory assumptions.",
+        quoteId: "r1-5tdbkrlw",
+        quote: "An AI summary at the top of Google search gave a friend bad information about sales tax rules so her business had to eat the tax for a bunch of sales."
+      },
+      {
+        key: "l1-others", label: "Harm to others", parent: "Level 1 Category",
+        wsbPct: 17.0, wsbN: 279, mainPct: 16.6, mainN: 119, cohortPct: 18.8, color: "var(--chart-5)",
+        summary: "Dominated in small business by unchecked errors shipped to customers (11.7%) and fake media online (3.5%).",
+        quoteId: "r1-1vil1n5m",
+        quote: "Marketing materials went out without proper proofreading and it was a bit of a disaster. Wrong discounts. Wrong address. Wrong business information."
+      },
+      {
+        key: "l1-tone", label: "Bad judgment or tone", parent: "Level 1 Category",
+        wsbPct: 12.7, wsbN: 209, mainPct: 15.9, mainN: 114, cohortPct: 11.3, color: "var(--chart-6)",
+        summary: "Flattery/sycophancy (10.0%), overcautious refusals (2.1%), and harsh/hurtful replies (1.3%).",
+        quoteId: "r1-3s469zoh",
+        quote: "I let it overhype my confidence into pursuing things I could've been more cautious about. I shut down my home exterior contracting company..."
+      },
+      {
+        key: "l1-jobs", label: "Harm to jobs and reputation", parent: "Level 1 Category",
+        wsbPct: 12.4, wsbN: 203, mainPct: 9.6, mainN: 69, cohortPct: 11.7, color: "var(--chart-5)",
+        summary: "Client/peer stigma against AI outputs (6.8%) and lost revenue, traffic, or client work (6.6%).",
+        quoteId: "r1-1iqwp0wa",
+        quote: "AI is stealing my website traffic, has clouded out human results in search and on social media, has plagiarized my work, and decimated my income."
+      },
+      {
+        key: "l1-wellbeing", label: "Harm to thinking and wellbeing", parent: "Level 1 Category",
+        wsbPct: 9.8, wsbN: 160, mainPct: 6.8, mainN: 49, cohortPct: 14.6, color: "var(--chart-3)",
+        summary: "Information overload / too much to take in (4.3%), skill loss to dependence (3.6%), and over-attachment (2.9%).",
+        quoteId: "r1-1b1b7r7u",
+        quote: "Not being able to talk to people with my knowledge and expertise is a definite negative, since they can just use AI to get the same information I spent years learning."
+      }
+    ];
+
+    const USECASE_COMPARE = [
+      { name: "Software & automation", failPct: 29.7, note: "Building sites, apps, & workflow scripts (#1 failure domain: 493 stories)" },
+      { name: "Documents & writing", failPct: 20.9, note: "Proposals, client emails, marketing copy, spreadsheets (348 stories)" },
+      { name: "Society & market impact", failPct: 20.8, note: "Search traffic loss, agency squeeze, client AI stigma (346 stories)" },
+      { name: "AI products & limits", failPct: 13.7, note: "Model regressions, pricing, & usage caps (228 stories)" },
+      { name: "Creative & visual media", failPct: 13.1, note: "Ads, flyers, branding, video — high 'AI slop' & stigma rate (218 stories)" },
+      { name: "Money, tax & legal admin", failPct: 4.8, note: "Lower volume (79 stories) but highest hallucination severity (55.1%!)" }
+    ];
+
+    const WORKFLOW_MATRIX = [
+      {
+        name: "Software & automation", n: 484,
+        vals: [54.1, 55.0, 37.8, 17.4, 11.2, 8.5, 4.8],
+        topL2: [
+          ["Broken or failed results", 40.7, 197],
+          ["Wasted time on retries", 35.7, 173],
+          ["Ignoring instructions", 27.3, 132],
+          ["Losing track or drifting", 23.3, 113],
+          ["Destroying existing work", 14.7, 71]
+        ],
+        insight: "Small business owners acting as solo devs hit compounding reliability issues: AI breaks existing websites/inventory systems (14.7% destroy work) and sends them into long debugging loops."
+      },
+      {
+        name: "Documents & writing", n: 345,
+        vals: [53.0, 38.8, 24.6, 27.5, 32.2, 6.1, 9.6],
+        topL2: [
+          ["Shallow or generic output ('AI slop')", 33.0, 114],
+          ["Errors passed on unchecked", 31.0, 107],
+          ["False information", 27.5, 95],
+          ["Wasted time on retries", 23.8, 82],
+          ["Broken or failed results", 21.4, 74]
+        ],
+        insight: "Marketing copy, client emails, and proposals suffer a twin risk: generic 'AI slop' (33.0%) and unchecked errors shipping directly to customers (31.0% — nearly 3x the overall rate!)."
+      },
+      {
+        name: "Creativity & visual media", n: 217,
+        vals: [55.3, 30.9, 37.3, 7.4, 22.6, 5.1, 18.0],
+        topL2: [
+          ["Wasted time on retries", 35.9, 78],
+          ["Broken or failed results", 29.5, 64],
+          ["Shallow or generic output", 28.6, 62],
+          ["Ignoring instructions", 24.4, 53],
+          ["Fake media online", 12.4, 27]
+        ],
+        insight: "Highest rate of Poor/Broken work (55.3%) and Jobs & Reputation harm (18.0%) — AI-generated posters, logos, and mockups trigger immediate client & public backlash."
+      },
+      {
+        name: "Learning & research", n: 179,
+        vals: [43.0, 44.7, 34.1, 26.3, 10.1, 17.9, 6.7],
+        topL2: [
+          ["Wasted time on retries", 34.1, 61],
+          ["False information", 26.3, 47],
+          ["Broken or failed results", 26.3, 47],
+          ["Losing track or drifting", 20.1, 36],
+          ["Unstated assumptions", 19.6, 35]
+        ],
+        insight: "Owners researching markets or learning tools run into confident hallucinations (26.3%), unstated assumptions (19.6%), and flattering/biased advice (15.1%)."
+      },
+      {
+        name: "Money, tax & legal admin", n: 78,
+        vals: [25.6, 52.6, 12.8, 55.1, 17.9, 19.2, 6.4],
+        topL2: [
+          ["False information", 55.1, 43],
+          ["Unstated assumptions", 25.6, 20],
+          ["Broken or failed results", 20.5, 16],
+          ["Losing track or drifting", 17.9, 14],
+          ["Errors passed on unchecked", 16.7, 13]
+        ],
+        insight: "Extreme hallucination hazard: 55.1% of money/legal/tax failures involve False Information — wrong sales-tax rules, non-compliant filings, and accounting errors."
+      },
+      {
+        name: "Pure business strategy & ops", n: 156,
+        vals: [29.5, 37.8, 25.6, 31.4, 9.0, 16.7, 3.8],
+        topL2: [
+          ["False information", 31.4, 49],
+          ["Wasted time on retries", 23.1, 36],
+          ["Broken or failed results", 18.6, 29],
+          ["Unstated assumptions", 18.6, 29],
+          ["Flattery or bias (sycophancy)", 14.1, 22]
+        ],
+        insight: "When founders use AI purely for business planning and strategy, false info (31.4%), unstated local assumptions (18.6%), and sycophantic validation (14.1%) dominate."
+      }
+    ];
+
+    const UNEASY_L1 = [
+      { label: "Sharing private & sensitive data", pct: 31.7, n: 1704, color: "var(--chart-1)" },
+      { label: "Letting AI decide or act alone", pct: 28.6, n: 1539, color: "var(--chart-2)" },
+      { label: "Own writing & original ideas", pct: 19.6, n: 1051, color: "var(--chart-3)" },
+      { label: "Health, money & legal questions", pct: 16.2, n: 873, color: "var(--chart-4)" },
+      { label: "Personal & inner life", pct: 15.3, n: 821, color: "var(--chart-5)" },
+      { label: "Visual & audio media", pct: 12.0, n: 645, color: "var(--chart-6)" },
+      { label: "Tasks they want to do themselves", pct: 10.4, n: 558, color: "var(--chart-3)" }
+    ];
+    const UNEASY_L2 = [
+      ["Personal details", "21.7%"], ["Acting without human review", "18.5%"],
+      ["Bank & card details", "11.3%"], ["Messages in own name", "11.1%"],
+      ["Images & visual design", "8.7%"], ["Money decisions", "8.5%"],
+      ["Important decisions", "7.4%"], ["Confidential work docs", "5.5%"],
+      ["Jobs meant for people", "5.5%"]
+    ];
+
+    const ANTHROPIC_L1 = [
+      { label: "Develop AI more safely", pct: 44.3, n: 2970, color: "var(--chart-2)" },
+      { label: "Help people & society", pct: 28.3, n: 1898, color: "var(--chart-3)" },
+      { label: "Improve access (features, price, limits)", pct: 28.2, n: 1892, color: "var(--chart-1)" },
+      { label: "Keep things as they are", pct: 14.2, n: 950, color: "var(--chart-4)" },
+      { label: "Speed up & remove restrictions", pct: 12.0, n: 802, color: "var(--chart-5)" },
+      { label: "Improve Claude's responses", pct: 11.9, n: 798, color: "var(--chart-6)" },
+      { label: "Rethink company direction", pct: 4.8, n: 325, color: "var(--chart-5)" }
+    ];
+    const ANTHROPIC_L2 = [
+      ["Add product features", "19.5%"], ["Slow down for safety", "16.8%"],
+      ["Stay true to values", "16.1%"], ["Keep AI a helper", "12.1%"],
+      ["Be more transparent", "8.3%"], ["Lower prices", "7.7%"],
+      ["Improve answer quality", "7.6%"], ["Raise usage limits", "4.9%"],
+      ["Reduce censorship", "4.1%"], ["Protect user privacy", "4.1%"]
+    ];
+
+    const QUOTES = [
+      { cat: "Retries & Babysitting", id: "r1-311de4n3", tag: "Wasted time on retries", text: "So I connected it to my email marketing platform to help create a welcome automation for my customers, it said the coupon I created wasn't there but I knew it was. Then I had to go find the code and screenshot it to show the AI it was there. It was frustrating bc I essentially had to babysit the AI the whole time when it would have been faster to just do it myself." },
+      { cat: "Retries & Babysitting", id: "r1-26vck3bo", tag: "Failed agent build", text: "I tried making a JARVIS agent that could act as my marketing employee and the build alone was taking forever for a job that ended up being unsatisfactory. I think that was the only time I truly felt I had wasted my time." },
+      { cat: "Broken Code & Sites", id: "r1-5ddx2plg", tag: "Destroying existing work", text: "Two of those moments involved Claude taking me down a rathole until 2:00am only to realize it had been working off memory and assumptions and not verified facts which broke our website and inventory system. It was a very bad experience." },
+      { cat: "Broken Code & Sites", id: "r1-1otn321p", tag: "Cost paying clients", text: "AI made some significant errors on a very high-stakes project I was working on recently. I was migrating between two different tech platforms, and it gave me a few pieces of bad information that cost me paying clients." },
+      { cat: "Broken Code & Sites", id: "r1-2n9ua3vc", tag: "Live site crash", text: "So we have a ticketing platform and I used AI to create an event by using the browser and somehow it got the whole website crashing down." },
+      { cat: "Hallucinations & Tax/Legal", id: "r1-0sbeppw9", tag: "False information", text: "I used it to help create a CMA for a real estate listing and it sent back a very inaccurate estimate that was shared with the client and ended up costing money." },
+      { cat: "Hallucinations & Tax/Legal", id: "r1-5tdbkrlw", tag: "Sales tax error", text: "Once an AI summary at the top of Google search gave a friend bad information about sales tax rules so her business had to eat the tax for a bunch of sales they made at a market." },
+      { cat: "Hallucinations & Tax/Legal", id: "r1-06shi9aw", tag: "Verification trap", text: "The downside is how easy it is to lean on it for things outside my expertise, like legal and tax questions for my business, where I can't always tell when it's wrong. It speeds me up so much that it's tempting to skip verifying." },
+      { cat: "Drifting & Unapproved Actions", id: "r1-3678wlhx", tag: "Ignoring instructions", text: "It emailed people without my permission that were potential customers and it was at 2 am on Labor Day weekend which was weird and I didn't want those emails sent." },
+      { cat: "Drifting & Unapproved Actions", id: "r1-4gtue020", tag: "Losing context", text: "One time when I asked it to create another version of the business plan, it created a very long plan and seemed to forget everything we had been working on prior." },
+      { cat: "Drifting & Unapproved Actions", id: "r1-1vil1n5m", tag: "Unchecked client errors", text: "There's been some instances where marketing materials went out without proper proofreading and it was a bit of a disaster. Wrong discounts. Wrong address. Wrong business information in general. Mis-stating things." },
+      { cat: "AI Slop & Client Stigma", id: "r1-1up2ld24", tag: "Shallow / generic output", text: "Marketing content is pretty AI slop by default. I need to customize the heck out of it to make it write authentic and useful content." },
+      { cat: "AI Slop & Client Stigma", id: "r1-84s2nl4k", tag: "Cold outreach backlash", text: "I leaned on it from the very beginning to help me draft emails, especially cold outreach... People started catching on and it made the success rate of some of that cold outreach not as high because it just didn't feel very human." },
+      { cat: "AI Slop & Client Stigma", id: "r1-5k0jpe71", tag: "Proposal stigma", text: "I used it to mock up some images for a business proposal and many of the people present had a negative reaction to AI generated imagery." },
+      { cat: "Sycophancy & Bad Strategy", id: "r1-0zre96gc", tag: "Flattery or bias", text: "AI can hallucinate and try to please instead of being real. When I first started, I did not have the right harness to minimize that effect. So I was misguided with a few business ideas, which led me to waste working on the wrong idea for 5 months." },
+      { cat: "Sycophancy & Bad Strategy", id: "r1-3s469zoh", tag: "Overhyped confidence", text: "I let it overhype my confidence into pursuing things I could've been more cautious about. I shut down my home exterior contracting company to pursue building software and launching web applications. If I would've realized how long it would take to see real revenue, I would've approached that transition more cautiously." },
+      { cat: "Privacy, Pricing & Squeeze", id: "r1-0197i36w", tag: "Usage caps & inequality", text: "Usage limits are my biggest struggle. I can't pay for a ton of usage so my ability to leverage AI is capped. Meanwhile those with deeper pockets can compound their advantage on me by using AI to distance themselves further and further." },
+      { cat: "Privacy, Pricing & Squeeze", id: "r1-0cko4znx", tag: "Trade secrets & IP", text: "I would have a difficult time allowing anything I felt I wanted to keep private to be shared with AI, also anything I feel like provides me a real strategic advantage because I don't want that to be shared broadly with my competitors." },
+      { cat: "Privacy, Pricing & Squeeze", id: "r1-397hq45y", tag: "Agency revenue squeeze", text: "AI has made things worse for my business, which is software contracting (agency). It has made deal flow slow, budgets shrink, and this has caused layoffs in our company." },
+      { cat: "Privacy, Pricing & Squeeze", id: "r1-1iqwp0wa", tag: "Traffic & income loss", text: "AI is stealing my website traffic, has clouded out human results in search and on social media, has plagiarized my work, and decimated my income." }
+    ];
+
+    // ===================== STATE & RENDER =====================
+    let complaintLevel = 2;
+    let complaintScope = "wsb";
+    let selectedComplaintIdx = 0;
+    let selectedWorkflowIdx = 0;
+    let activeQuoteCat = "All";
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== "tab-" + tab));
+    }
+    document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+    function renderComplaints() {
+      const items = complaintLevel === 2 ? L2_COMPLAINTS : L1_COMPLAINTS;
+      const maxPct = complaintLevel === 2 ? 32 : 50;
+      const barsEl = document.getElementById("complaint-bars");
+      barsEl.innerHTML = "";
+
+      document.getElementById("lvl-2").classList.toggle("active", complaintLevel === 2);
+      document.getElementById("lvl-1").classList.toggle("active", complaintLevel === 1);
+      document.getElementById("scope-wsb").classList.toggle("active", complaintScope === "wsb");
+      document.getElementById("scope-main").classList.toggle("active", complaintScope === "main");
+
+      items.forEach((item, idx) => {
+        const pct = complaintScope === "wsb" ? item.wsbPct : item.mainPct;
+        const count = complaintScope === "wsb" ? item.wsbN : item.mainN;
+        const diff = (pct - item.cohortPct).toFixed(1);
+        const diffColor = diff > 0.5 ? "var(--danger)" : (diff < -0.5 ? "var(--success)" : "var(--muted)");
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "bar-row" + (idx === selectedComplaintIdx ? " selected" : "");
+        btn.onclick = () => { selectedComplaintIdx = idx; renderComplaints(); };
+
+        const barW = Math.min(100, (pct / maxPct) * 100);
+        const basePos = Math.min(99, (item.cohortPct / maxPct) * 100);
+
+        btn.innerHTML = `
+          <div class="bar-top">
+            <span class="bar-label"><span class="mono muted" style="min-width:18px;">${idx + 1}.</span>${item.label}</span>
+            <span class="bar-stats mono">
+              <strong>${pct.toFixed(1)}%</strong>
+              <span class="muted">(${count.toLocaleString()})</span>
+              <span style="color:${diffColor};">${diff >= 0 ? "+" : ""}${diff}pp</span>
+            </span>
+          </div>
+          <div class="track">
+            <div class="fill" style="width:${barW}%;background:${item.color};"></div>
+            <div class="baseline-mark" style="left:${basePos}%;" title="All SB-owner failures baseline: ${item.cohortPct}%"></div>
+          </div>
+        `;
+        barsEl.appendChild(btn);
+      });
+
+      const sel = items[selectedComplaintIdx] || items[0];
+      const pct = complaintScope === "wsb" ? sel.wsbPct : sel.mainPct;
+      const count = complaintScope === "wsb" ? sel.wsbN : sel.mainN;
+      const diff = (pct - sel.cohortPct).toFixed(1);
+
+      document.getElementById("complaint-inspector").innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+          <span class="badge">${sel.parent}</span>
+          <span class="mono muted" style="font-size:12px;">${diff >= 0 ? "+" : ""}${diff}pp vs baseline</span>
+        </div>
+        <h3 style="margin:0 0 6px;font-size:17px;">${sel.label}</h3>
+        <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:10px;">
+          <span class="mono" style="font-size:26px;font-weight:700;color:${sel.color};">${pct.toFixed(1)}%</span>
+          <span class="muted" style="font-size:12px;">${count.toLocaleString()} US small-business reports</span>
+        </div>
+        <p class="muted" style="margin:0;font-size:13px;line-height:1.5;">${sel.summary}</p>
+        <div class="quote-box">
+          <p>"${sel.quote}"</p>
+          <div class="qid mono">US transcript · ${sel.quoteId}</div>
+        </div>
+      `;
+    }
+
+    function renderUseCaseCompare() {
+      document.getElementById("usecase-compare").innerHTML = USECASE_COMPARE.map(u => `
+        <div class="mini-card">
+          <div class="mini-head">
+            <strong>${u.name}</strong>
+            <span class="mono" style="color:var(--chart-1);font-weight:700;">${u.failPct}% of failures</span>
+          </div>
+          <div class="mini-track"><div class="mini-fill" style="width:${Math.min(100, u.failPct * 2.2)}%;"></div></div>
+          <span class="muted" style="font-size:12px;">${u.note}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderHeatmap() {
+      const tbody = document.getElementById("heatmap-body");
+      tbody.innerHTML = "";
+      WORKFLOW_MATRIX.forEach((row, idx) => {
+        const tr = document.createElement("tr");
+        if (idx === selectedWorkflowIdx) tr.className = "selected";
+        tr.onclick = () => { selectedWorkflowIdx = idx; renderHeatmap(); };
+
+        const cells = row.vals.map(v => {
+          const alpha = Math.min(88, Math.max(8, Math.round((v / 58) * 88)));
+          const isHot = v >= 42;
+          const style = isHot
+            ? `background:color-mix(in srgb, var(--chart-1) ${alpha}%, var(--primary));color:var(--primary-fg);`
+            : `background:color-mix(in srgb, var(--chart-1) ${alpha}%, transparent);color:var(--text);`;
+          return `<td><div class="hm-cell mono" style="${style}">${v.toFixed(0)}%</div></td>`;
+        }).join("");
+
+        tr.innerHTML = `
+          <td><span style="display:inline-block;width:7px;height:7px;border-radius:999px;margin-right:8px;background:${idx === selectedWorkflowIdx ? 'var(--primary)' : 'transparent'};"></span>${row.name}</td>
+          <td class="mono">${row.n}</td>
+          ${cells}
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const wf = WORKFLOW_MATRIX[selectedWorkflowIdx];
+      document.getElementById("workflow-drilldown").innerHTML = `
+        <div class="grid-12" style="align-items:start;">
+          <div class="col-4">
+            <div class="mono muted" style="font-size:11px;text-transform:uppercase;letter-spacing:0.04em;">Selected Workflow (n = ${wf.n})</div>
+            <h3 style="margin:4px 0 8px;font-size:16px;">${wf.name}</h3>
+            <p class="muted" style="margin:0;font-size:13px;line-height:1.5;">${wf.insight}</p>
+          </div>
+          <div class="col-8 stack" style="gap:10px;">
+            <div style="font-size:12px;font-weight:700;">Top 5 Specific Failures (Level 2) in ${wf.name}</div>
+            ${wf.topL2.map(([lbl, pct, cnt]) => `
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+                  <span>${lbl}</span>
+                  <span class="mono"><strong>${pct.toFixed(1)}%</strong> <span class="muted">(${cnt})</span></span>
+                </div>
+                <div class="mini-track" style="height:8px;"><div class="mini-fill" style="width:${Math.min(100, (pct / 60) * 100)}%;background:var(--primary);"></div></div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTrust() {
+      const renderBars = (id, data, maxVal) => {
+        document.getElementById(id).innerHTML = data.map(d => `
+          <div>
+            <div style="display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:5px;">
+              <span style="font-weight:600;">${d.label}</span>
+              <span class="mono" style="font-size:12px;white-space:nowrap;"><strong>${d.pct.toFixed(1)}%</strong> <span class="muted">(${d.n.toLocaleString()})</span></span>
+            </div>
+            <div class="mini-track" style="height:9px;"><div class="mini-fill" style="width:${Math.min(100, (d.pct / maxVal) * 100)}%;background:${d.color};"></div></div>
+          </div>
+        `).join("");
+      };
+      const renderChips = (id, chips) => {
+        document.getElementById(id).innerHTML = chips.map(([lbl, pct]) => `
+          <span class="chip"><span>${lbl}</span><strong class="mono" style="color:var(--primary);">${pct}</strong></span>
+        `).join("");
+      };
+      renderBars("uneasy-bars", UNEASY_L1, 36);
+      renderChips("uneasy-chips", UNEASY_L2);
+      renderBars("anthropic-bars", ANTHROPIC_L1, 50);
+      renderChips("anthropic-chips", ANTHROPIC_L2);
+    }
+
+    function renderQuotes() {
+      const cats = ["All", ...new Set(QUOTES.map(q => q.cat))];
+      const fEl = document.getElementById("quote-filters");
+      fEl.innerHTML = "";
+      cats.forEach(c => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "filter-pill" + (c === activeQuoteCat ? " active" : "");
+        b.textContent = c;
+        b.onclick = () => { activeQuoteCat = c; renderQuotes(); };
+        fEl.appendChild(b);
+      });
+      const list = activeQuoteCat === "All" ? QUOTES : QUOTES.filter(q => q.cat === activeQuoteCat);
+      document.getElementById("quote-count-label").textContent = `Showing ${list.length} of ${QUOTES.length} curated quotes`;
+      document.getElementById("quotes-grid").innerHTML = list.map(q => `
+        <article class="quote-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;">
+            <strong style="color:var(--primary);">${q.cat}</strong>
+            <span class="badge">${q.tag}</span>
+          </div>
+          <p>"${q.text}"</p>
+          <div class="mono muted" style="font-size:11px;">Interview ID: ${q.id} · US (en)</div>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("lvl-2").onclick = () => { complaintLevel = 2; selectedComplaintIdx = 0; renderComplaints(); };
+    document.getElementById("lvl-1").onclick = () => { complaintLevel = 1; selectedComplaintIdx = 0; renderComplaints(); };
+    document.getElementById("scope-wsb").onclick = () => { complaintScope = "wsb"; renderComplaints(); };
+    document.getElementById("scope-main").onclick = () => { complaintScope = "main"; renderComplaints(); };
+
+    renderComplaints();
+    renderUseCaseCompare();
+    renderHeatmap();
+    renderTrust();
+    renderQuotes();
+  </script>
+</body>
+</html>

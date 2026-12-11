@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MetroIQ Insights</title>
+  <meta name="description" content="Interactive data analyses and research briefings published by MetroIQ." />
+  <style>
+    :root {
+      --bg: #faf9f6; --surface: #ffffff; --border: #e4e0d8; --text: #18181b;
+      --muted: #57534e; --primary: #c2410c; --subtle: #f3f1ec;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c0e13; --surface: #141821; --border: #283044; --text: #f4f4f5;
+        --muted: #a1a1aa; --primary: #fb923c; --subtle: #1b2130;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 48px 20px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 10px; }
+    .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--primary); }
+    h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: -0.02em; }
+    .sub { margin: 0 0 32px; color: var(--muted); font-size: 15px; }
+    .card {
+      display: block; text-decoration: none; color: inherit;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px; transition: border-color 0.15s, transform 0.15s;
+    }
+    .card:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .meta { font-size: 12px; color: var(--primary); font-weight: 600; margin-bottom: 6px; }
+    .card h2 { margin: 0 0 8px; font-size: 20px; }
+    .card p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+    .stats { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; font-family: ui-monospace, Menlo, monospace; }
+    .pill { background: var(--subtle); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="eyebrow"><span class="dot"></span> MetroIQ · Public Research &amp; Interactive Data</div>
+    <h1>MetroIQ Insights</h1>
+    <p class="sub">Interactive visualizations and empirical briefings built from open datasets.</p>
+
+    <a class="card" href="./us-small-business-ai-complaints/">
+      <div class="meta">DECEMBER 2026 · INTERACTIVE DASHBOARD</div>
+      <h2>What US Small Businesses Complain About Most with AI</h2>
+      <p>
+        A deep dive into all 7,387 US small-business interviews (and 1,662 specific failure stories) from Anthropic's
+        <em>Your thoughts on AI</em> transcripts dataset — featuring workflow heatmaps, trust red lines, and verbatim owner quotes.
+      </p>
+      <div class="stats">
+        <span class="pill">7,387 US SB interviews</span>
+        <span class="pill">1,662 failure stories</span>
+        <span class="pill">4 interactive views</span>
+      </div>
+    </a>
+  </main>
+</body>
+</html>
