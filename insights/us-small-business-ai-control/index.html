@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI is already in the small business. Who controls what it does next? · MetroIQ Insights</title>
+<meta name="description" content="Interactive view of published Q4 2026 U.S. Chamber small-business survey figures and related privacy developments." />
+<link rel="canonical" href="https://metro-iq.github.io/insights/us-small-business-ai-control/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="MetroIQ Insights" />
+<meta property="og:title" content="AI is already in the small business. Who controls what it does next?" />
+<meta property="og:description" content="Explore 161 published Q4 2026 small-business survey figures, AI adoption and workforce plans, and practical questions about AI access and privacy." />
+<meta property="og:url" content="https://metro-iq.github.io/insights/us-small-business-ai-control/" />
+<meta property="og:image" content="https://metro-iq.github.io/insights/us-small-business-ai-control/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="AI is already in the small business. Who controls what it does next?" />
+<meta name="twitter:description" content="Explore 161 published Q4 2026 small-business survey figures, AI adoption and workforce plans, and practical questions about AI access and privacy." />
+<meta name="twitter:image" content="https://metro-iq.github.io/insights/us-small-business-ai-control/og-image.png" />
+<style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --subtle: #f3f1ec;
+      --border: #e4e0d8;
+      --border-soft: #edeae3;
+      --text: #18181b;
+      --muted: #57534e;
+      --primary: #c2410c;
+      --primary-fg: #ffffff;
+      --chart-1: #c2410c;
+      --chart-2: #0f766e;
+      --chart-3: #4f46e5;
+      --chart-4: #b45309;
+      --chart-5: #be123c;
+      --chart-6: #7c3aed;
+      --danger: #b91c1c;
+      --success: #15803d;
+      --shadow: 0 1px 2px rgba(24, 24, 27, 0.05);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c0e13;
+      --surface: #141821;
+      --subtle: #1b2130;
+      --border: #283044;
+      --border-soft: #212838;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --primary: #fb923c;
+      --primary-fg: #0c0e13;
+      --chart-1: #fb923c;
+      --chart-2: #2dd4bf;
+      --chart-3: #818cf8;
+      --chart-4: #fbbf24;
+      --chart-5: #fb7185;
+      --chart-6: #c084fc;
+      --danger: #f87171;
+      --success: #4ade80;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font: inherit; color: inherit; cursor: pointer; background: none; border: none; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 24px 20px 56px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .muted { color: var(--muted); }
+    .hidden { display: none !important; }
+
+    /* Top bar */
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--text); }
+    .brand-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--primary); display: inline-block; }
+    .brand-sep { color: var(--muted); font-weight: 400; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 500;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: var(--subtle); text-decoration: none; }
+    .btn-primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .btn-primary:hover { opacity: 0.92; background: var(--primary); }
+
+    /* Hero */
+    .hero { margin-bottom: 22px; }
+    .hero-eyebrow { font-size: 12px; font-weight: 600; color: var(--primary); letter-spacing: 0.02em; margin-bottom: 6px; }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(22px, 3.2vw, 32px); line-height: 1.18; letter-spacing: -0.02em; }
+    .hero p { margin: 0; max-width: 780px; color: var(--muted); font-size: 14px; }
+    .code-pill {
+      display: inline-block; padding: 1px 6px; border-radius: 6px; font-size: 12px;
+      background: var(--subtle); border: 1px solid var(--border); color: var(--text);
+    }
+
+    /* KPI Grid */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px; box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .kpi-val { font-size: 24px; font-weight: 700; line-height: 1.2; margin-bottom: 4px; }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+
+    /* Tabs */
+    .tabs {
+      display: flex; gap: 4px; overflow-x: auto; white-space: nowrap;
+      border-bottom: 1px solid var(--border); margin-bottom: 20px;
+    }
+    .tab-btn {
+      padding: 10px 14px; font-size: 13px; font-weight: 600; color: var(--muted);
+      border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color 0.15s, border-color 0.15s;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { color: var(--text); border-bottom-color: var(--primary); }
+
+    /* Layouts */
+    .grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+    .col-8 { grid-column: span 8; min-width: 0; }
+    .col-4 { grid-column: span 4; min-width: 0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+    .panel-head {
+      display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+      gap: 12px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border-soft);
+    }
+    .panel-head h2 { margin: 0 0 2px; font-size: 16px; font-weight: 700; }
+    .panel-head p { margin: 0; font-size: 12px; color: var(--muted); }
+
+    /* Segmented controls */
+    .seg-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .seg {
+      display: inline-flex; padding: 3px; border-radius: 8px;
+      background: var(--subtle); border: 1px solid var(--border); font-size: 12px;
+    }
+    .seg button {
+      padding: 4px 10px; border-radius: 6px; font-weight: 500; color: var(--muted); transition: all 0.15s;
+    }
+    .seg button.active { background: var(--primary); color: var(--primary-fg); }
+
+    /* Interactive Bars */
+    .bar-list { display: flex; flex-direction: column; gap: 6px; }
+    .bar-row {
+      width: 100%; text-align: left; display: block; padding: 9px 10px; border-radius: 9px;
+      border: 1px solid transparent; transition: background 0.15s, border-color 0.15s;
+    }
+    .bar-row:hover { background: var(--subtle); }
+    .bar-row.selected { background: var(--subtle); border-color: var(--primary); }
+    .bar-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 13px; margin-bottom: 6px; }
+    .bar-label { font-weight: 600; display: inline-flex; gap: 6px; align-items: baseline; }
+    .bar-stats { display: inline-flex; gap: 8px; font-size: 12px; align-items: baseline; }
+    .track { position: relative; width: 100%; height: 9px; border-radius: 999px; background: var(--border); }
+    .fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+    .baseline-mark {
+      position: absolute; top: -3px; bottom: -3px; width: 2px; border-radius: 1px;
+      background: var(--text); opacity: 0.78;
+    }
+    .legend {
+      display: flex; flex-wrap: wrap; gap: 16px; margin-top: 14px; padding-top: 12px;
+      border-top: 1px solid var(--border-soft); font-size: 12px; color: var(--muted);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 12px; height: 8px; border-radius: 2px; display: inline-block; }
+    .swatch-line { width: 2px; height: 12px; background: var(--text); display: inline-block; }
+
+    /* Inspector */
+    .badge {
+      display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 6px;
+      background: var(--subtle); border: 1px solid var(--border); color: var(--muted); font-weight: 500;
+    }
+    .quote-box {
+      margin-top: 12px; padding: 12px 14px; border-radius: 8px;
+      background: var(--subtle); border-left: 3px solid var(--primary);
+    }
+    .quote-box p { margin: 0 0 6px; font-size: 13px; font-style: italic; line-height: 1.5; }
+    .quote-box .qid { font-size: 12px; color: var(--muted); }
+    .lift-list { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-direction: column; gap: 10px; font-size: 12px; }
+    .lift-list li { display: flex; gap: 8px; align-items: flex-start; line-height: 1.45; }
+    .lift-num { font-weight: 700; min-width: 48px; }
+
+    /* Mini cards */
+    .mini-card {
+      background: var(--subtle); border: 1px solid var(--border-soft);
+      border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .mini-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12px; }
+    .mini-track { height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .mini-fill { height: 100%; border-radius: 999px; background: var(--chart-1); }
+
+    /* Heatmap table */
+    .table-wrap { overflow-x: auto; }
+    table.hm { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 12px; }
+    table.hm th {
+      text-align: center; padding: 8px 6px; font-weight: 600; color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+    table.hm th:first-child { text-align: left; padding-left: 4px; }
+    table.hm th:nth-child(2) { text-align: right; }
+    table.hm tbody tr { border-bottom: 1px solid var(--border-soft); cursor: pointer; transition: background 0.12s; }
+    table.hm tbody tr:hover, table.hm tbody tr.selected { background: var(--subtle); }
+    table.hm td { padding: 6px; }
+    table.hm td:first-child { font-weight: 600; white-space: nowrap; padding-left: 4px; }
+    table.hm td:nth-child(2) { text-align: right; color: var(--muted); }
+    .hm-cell { border-radius: 6px; padding: 7px 4px; text-align: center; font-weight: 600; }
+    .drilldown {
+      margin-top: 16px; padding: 16px; border-radius: 10px;
+      background: var(--subtle); border: 1px solid var(--border-soft);
+    }
+
+    /* Chips & Quotes */
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+      border-radius: 999px; font-size: 12px; background: var(--subtle); border: 1px solid var(--border);
+    }
+    .filter-pill {
+      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 500;
+      background: var(--subtle); border: 1px solid var(--border); color: var(--muted); transition: all 0.15s;
+    }
+    .filter-pill:hover { color: var(--text); }
+    .filter-pill.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .quote-card {
+      background: var(--subtle); border: 1px solid var(--border-soft); border-radius: 10px;
+      padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .quote-card p { margin: 0; font-size: 13px; font-style: italic; line-height: 1.55; }
+
+    /* Footer */
+    footer {
+      margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 12px; color: var(--muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-12 { grid-template-columns: 1fr; }
+      .col-8, .col-4 { grid-column: span 1; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .research-brief { margin-bottom: 24px; }
+    .research-brief h2 { margin: 0 0 12px; font-size: 22px; }
+    .research-brief h3 { margin: 20px 0 6px; font-size: 16px; }
+    .research-brief p { max-width: 86ch; margin: 0 0 12px; }
+    .research-brief p:last-child { margin-bottom: 0; }
+</style>
+<style>
+ .bar-list .pair { display:flex; align-items:center; gap:8px; margin-top:5px; }
+ .bar-list .pair .series-name { flex:0 0 150px; font-size:11px; color:var(--muted); line-height:1.25; }
+ .bar-list .pair .track { flex:1; }
+ .bar-list .pair .v { flex:0 0 42px; text-align:right; font-size:12px; font-weight:600; }
+ .small { font-size:12px; line-height:1.5; }
+ .mini-title { font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:8px; }
+ #inspector { position:sticky;top:12px; }
+ #inspector h3 { margin:8px 0;font-size:17px;line-height:1.3; }
+ #inspector .big { font-size:30px; font-weight:700; margin:8px 0; color:var(--primary);}
+ .controls {display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+ input[type=search],select {background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 10px;font:inherit;font-size:13px;max-width:100%;}
+ input[type=search]{flex:1;min-width:180px;}
+ table.data {width:100%;border-collapse:collapse;font-size:12px;min-width:650px;}
+ table.data th,table.data td {text-align:left;padding:8px;border-bottom:1px solid var(--border-soft);vertical-align:top;}
+ table.data th {color:var(--muted);font-weight:600;}
+ table.data button {padding:0;text-align:left;font-weight:600;}
+ table.data button:hover{text-decoration:underline;color:var(--primary);}
+ .notice {padding:12px 14px;background:var(--subtle);border:1px solid var(--border);border-left:3px solid var(--chart-4);border-radius:10px;font-size:12px;}
+ .policy h2 {font-size:16px;margin:8px 0;}
+ .policy p,.policy li {font-size:13px;}
+ .policy p {margin:6px 0;}
+ .src {font-size:12px;margin-top:12px;}
+ .checklist {list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;}
+ .checklist label {display:flex;gap:10px;align-items:flex-start;font-size:13px;cursor:pointer;}
+ .checklist input {margin-top:3px;accent-color:var(--primary);}
+ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible {outline:2px solid var(--chart-3);outline-offset:2px;}
+ .pager {display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;}
+ button:disabled {opacity:.45;cursor:default;}
+ @media(max-width:900px){#inspector{position:static;}}
+ @media(max-width:520px){.kpi-grid{grid-template-columns:1fr 1fr;}.bar-list .pair{flex-wrap:wrap;gap:3px 8px;}.bar-list .pair .series-name{flex-basis:100%;}.kpi-val{font-size:20px;}}
+</style>
+
+<style>
+.tabs { flex-wrap:wrap; overflow:visible; row-gap:0; }
+.tab-btn { padding:10px 11px; white-space:nowrap; }
+.panel-head > div:first-child { flex:1 1 320px; min-width:0; }
+@media(max-width:520px){
+ .kpi-val {font-size:21px;}
+ .tabs {overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px;}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <a href="https://metroiq.ai" style="color:var(--text);">MetroIQ</a>
+      <span class="brand-sep">/</span>
+      <a href="https://metro-iq.github.io/insights/" style="color:var(--muted);">Insights</a>
+    </div>
+    <div class="actions">
+      <button id="theme-toggle" class="btn" type="button" aria-label="Toggle color theme">Theme</button>
+      <a class="btn" href="./metroiq-q4-2026-published-survey-figures.csv" download>Download survey figures (CSV)</a>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-eyebrow">JUSTWORKS AND U.S. CHAMBER SMALL BUSINESS INDEX · Q4 2026 · METROIQ ANALYSIS</div>
+    <h1>AI is already in the small business. Who controls what it does next?</h1>
+    <p>The year ends with AI embedded in everyday business workflows. As owners plan for 2027, how they manage access, approve actions, and retain control of customer data deserves attention.</p>
+  </header>
+
+  <article class="card research-brief" aria-labelledby="brief-heading">
+    <h2 id="brief-heading">From adoption to operational control</h2>
+    <p>In the Q4 2026 Justworks and U.S. Chamber Small Business Index, 74% of surveyed businesses report using AI, and another 13% intend to adopt it. Marketing content leads the reported uses, followed by research, analytics and administrative work. These are everyday tasks that can involve customer information, internal documents or access to business accounts. <a href="https://www.uschamber.com/small-business/small-business-index-q4-2026/spotlight-small-business-radar-for-2027">Read the survey spotlight.</a></p>
+    <h3>AI adoption coincides with more ambitious business plans</h3>
+    <p>Current users report stronger expectations for investment and revenue than businesses that have yet to adopt AI. Training plans also differ by 44 percentage points, with 58% of users planning AI training compared with 14% of non-users. Among businesses using or planning to use AI, 34% expect productivity improvements without changing staffing levels. These comparisons are descriptive and do not establish that AI caused the outcomes.</p>
+    <h3>Why the next connection matters</h3>
+    <p>An assistant drafting a campaign may only need a product description. One connected to a customer database or payment system can handle considerably more sensitive workflows. MetroIQ recommends inventorying AI tools, checking where data is processed, limiting permissions, requiring human approval for consequential actions and testing data export and deletion.</p>
+    <p>California's upcoming privacy changes and South Korea's newly reported AI agent guidance offer context for these questions. Specific obligations depend on the business, jurisdiction and activity. <a href="https://privacy.ca.gov/2026/12/new-year-new-protections-blog/">California privacy update</a> · <a href="https://en.yna.co.kr/view/AEN20261228006200315">South Korea guidance coverage</a>.</p>
+    <p class="small muted">Explore 161 published aggregate figures from a weighted survey of 751 U.S. small business owners and operators, run by Ipsos in October 2026. Privacy developments and MetroIQ recommendations supplement the survey. <a href="https://www.uschamber.com/small-business/small-business-index-q4-2026/survey-methodology">Survey methodology.</a></p>
+  </article>
+
+  <section class="kpi-grid">
+    <div class="card"><div class="kpi-label">Currently Using AI</div><div class="kpi-val mono" style="color:var(--primary);">74%</div><div class="kpi-sub">Of surveyed small businesses</div></div>
+    <div class="card"><div class="kpi-label">Top Use of AI</div><div class="kpi-val mono">34%</div><div class="kpi-sub">Social media and marketing content</div></div>
+    <div class="card"><div class="kpi-label">AI Training Plans</div><div class="kpi-val mono">58% / 14%</div><div class="kpi-sub">AI users / businesses not using AI</div></div>
+    <div class="card"><div class="kpi-label">California Privacy Changes</div><div class="kpi-val mono">Jan 1, 2027</div><div class="kpi-sub">Automated decisions and expanded deletion rights</div></div>
+  </section>
+
+  <nav class="tabs" role="tablist" id="tabs" aria-label="Dashboard sections">
+    <button role="tab" data-tab="adoption" class="tab-btn active" type="button">1. AI Adoption &amp; Uses</button>
+    <button role="tab" data-tab="compare" class="tab-btn" type="button">2. AI Users vs. Non-Users</button>
+    <button role="tab" data-tab="segments" class="tab-btn" type="button">3. Business Segments</button>
+    <button role="tab" data-tab="business" class="tab-btn" type="button">4. Business Outlook</button>
+    <button role="tab" data-tab="regions" class="tab-btn" type="button">5. Regions</button>
+    <button role="tab" data-tab="privacy" class="tab-btn" type="button">6. Privacy Rules</button>
+    <button role="tab" data-tab="data" class="tab-btn" type="button">7. Data &amp; Methodology</button>
+  </nav>
+
+  <main class="grid-12">
+    <div class="col-8 stack" id="main"></div>
+    <aside class="col-4 stack">
+      <div id="inspector" class="card" aria-live="polite"></div>
+      <div class="card">
+        <div class="mini-title">About these figures</div>
+        <p class="small muted">The survey is weighted. We therefore show percentages and do not convert them into respondent counts.</p>
+        <p class="small muted">This dashboard uses the figures stated in the text of the cited reports. A dash means no value was transcribed for that item; it does not mean zero.</p>
+        <p class="small muted">The survey results shown here do not measure small businesses' views on data privacy or data sovereignty.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <div>Analysis and visualization by <strong>MetroIQ</strong>.</div>
+    <div>Survey source: U.S. Chamber of Commerce Small Business Index, Q4 2026, with Justworks.</div>
+  </footer>
+</div>
+
+<script>
+const DATA = {"SRC":{"spot":{"name":"U.S. Chamber Q4 2026 Spotlight: Small Business Radar for 2027","url":"https://www.uschamber.com/small-business/small-business-index-q4-2026/spotlight-small-business-radar-for-2027"},"exec":{"name":"U.S. Chamber Q4 2026 Executive Summary","url":"https://www.uschamber.com/small-business/small-business-index-q4-2026/executive-summary"},"key":{"name":"U.S. Chamber Q4 2026 Key Findings","url":"https://www.uschamber.com/small-business/small-business-index-q4-2026/key-findings-operations-environment-expectations"},"chal":{"name":"U.S. Chamber Q4 2026 Current Challenges","url":"https://www.uschamber.com/small-business/small-business-index-q4-2026/current-challenges"},"reg":{"name":"U.S. Chamber Q4 2026 Regional Scores","url":"https://www.uschamber.com/small-business/small-business-index-q4-2026/regional-scores"},"meth":{"name":"U.S. Chamber Q4 2026 Survey Methodology","url":"https://www.uschamber.com/small-business/small-business-index-q4-2026/survey-methodology"},"art":{"name":"U.S. Chamber article, December 16, 2026","url":"https://www.uschamber.com/small-business/ai-helps-fuel-small-business-optimism-heading-into-2027"},"press":{"name":"U.S. Chamber press release, December 15, 2026","url":"https://www.uschamber.com/economy/small-businesses-using-ai-are-more-optimistic-about-the-economy-hiring-and-investment-heading-into-2027"},"jw":{"name":"Justworks announcement, December 15, 2026","url":"https://www.justworks.com/newsroom/q4-2026-small-business-index-uscc-x-justworks"},"cal":{"name":"CalPrivacy, December 22, 2026","url":"https://privacy.ca.gov/2026/12/new-year-new-protections-blog/"},"ccpa":{"name":"California Attorney General, CCPA","url":"https://oag.ca.gov/privacy/ccpa"},"yna":{"name":"Yonhap News Agency, December 28, 2026","url":"https://en.yna.co.kr/view/AEN20261228006200315"}},"obs":[{"id":0,"topic":"AI adoption","measure":"Currently using AI","group":"All surveyed small businesses","value":74,"unit":"%","source":"exec","note":""},{"id":1,"topic":"AI adoption","measure":"Not using AI, but plans to","group":"All surveyed small businesses","value":13,"unit":"%","source":"exec","note":""},{"id":2,"topic":"AI adoption","measure":"No plans to use AI","group":"All surveyed small businesses","value":13,"unit":"%","source":"exec","note":""},{"id":3,"topic":"AI uses","measure":"Social media and marketing content","group":"As reported by the U.S. Chamber","value":34,"unit":"%","source":"spot","note":"MetroIQ note: even a public marketing task can involve customer images, messages, or account access. Check which accounts the tool can reach."},{"id":4,"topic":"AI uses","measure":"Research and innovation","group":"As reported by the U.S. Chamber","value":29,"unit":"%","source":"spot","note":"MetroIQ note: check whether research prompts include confidential product plans or client information."},{"id":5,"topic":"AI uses","measure":"Data analysis and reporting","group":"As reported by the U.S. Chamber","value":25,"unit":"%","source":"spot","note":"MetroIQ note: this use can involve sales figures and customer records. Consider whether aggregated or anonymized data is enough."},{"id":6,"topic":"AI uses","measure":"Administrative tasks","group":"As reported by the U.S. Chamber","value":24,"unit":"%","source":"spot","note":"MetroIQ note: administrative tools may connect to email, calendars, or customer records. Start with limited, read-only access."},{"id":7,"topic":"Expected AI workforce effects","measure":"Higher productivity with the same headcount","group":"Uses or plans to use AI","value":34,"unit":"%","source":"spot","note":""},{"id":8,"topic":"Expected AI workforce effects","measure":"More flexible work arrangements","group":"Uses or plans to use AI","value":26,"unit":"%","source":"spot","note":""},{"id":9,"topic":"Expected AI workforce effects","measure":"No effect on workforce plans","group":"Uses or plans to use AI","value":25,"unit":"%","source":"spot","note":""},{"id":10,"topic":"Expected AI workforce effects","measure":"New roles created","group":"Uses or plans to use AI","value":20,"unit":"%","source":"spot","note":""},{"id":11,"topic":"Expected AI workforce effects","measure":"Increase headcount to meet new demand","group":"Uses or plans to use AI","value":15,"unit":"%","source":"spot","note":""},{"id":12,"topic":"Expected AI workforce effects","measure":"Cut headcount and achieve the same results","group":"Uses or plans to use AI","value":8,"unit":"%","source":"spot","note":""},{"id":13,"topic":"Expected AI workforce effects","measure":"Replace full-time employees with part-time workers or contractors","group":"Uses or plans to use AI","value":8,"unit":"%","source":"spot","note":""},{"id":14,"topic":"Hiring and AI","measure":"Prioritize critical thinking and communication over technical skills","group":"Uses or plans to use AI","value":42,"unit":"%","source":"spot","note":""},{"id":15,"topic":"Hiring and AI","measure":"Changed existing job descriptions","group":"As reported by the U.S. Chamber","value":24,"unit":"%","source":"spot","note":""},{"id":16,"topic":"Hiring and AI","measure":"Listed AI skills as a requirement for entry-level positions","group":"As reported by the U.S. Chamber","value":23,"unit":"%","source":"spot","note":""},{"id":17,"topic":"Hiring and AI","measure":"Changed the types of entry-level jobs added","group":"As reported by the U.S. Chamber","value":22,"unit":"%","source":"spot","note":""},{"id":18,"topic":"Hiring and AI","measure":"Phased out specific types of roles","group":"As reported by the U.S. Chamber","value":18,"unit":"%","source":"spot","note":""},{"id":19,"topic":"Hiring and AI","measure":"Reduced or eliminated entry-level jobs hired for","group":"As reported by the U.S. Chamber","value":17,"unit":"%","source":"spot","note":""},{"id":20,"topic":"AI users vs. non-users","measure":"National economy is good","group":"Using AI","value":30,"unit":"%","source":"spot","note":""},{"id":21,"topic":"AI users vs. non-users","measure":"National economy is good","group":"Not using AI","value":14,"unit":"%","source":"spot","note":""},{"id":22,"topic":"AI users vs. non-users","measure":"Local economy is good","group":"Using AI","value":36,"unit":"%","source":"spot","note":""},{"id":23,"topic":"AI users vs. non-users","measure":"Local economy is good","group":"Not using AI","value":18,"unit":"%","source":"spot","note":""},{"id":24,"topic":"AI users vs. non-users","measure":"Increased hiring over the past year","group":"Using AI","value":23,"unit":"%","source":"spot","note":""},{"id":25,"topic":"AI users vs. non-users","measure":"Increased hiring over the past year","group":"Not using AI","value":9,"unit":"%","source":"spot","note":""},{"id":26,"topic":"AI users vs. non-users","measure":"Plan to increase hiring over the next year","group":"Using AI","value":35,"unit":"%","source":"spot","note":""},{"id":27,"topic":"AI users vs. non-users","measure":"Plan to increase hiring over the next year","group":"Not using AI","value":22,"unit":"%","source":"spot","note":""},{"id":28,"topic":"AI users vs. non-users","measure":"Plan to increase investment over the next year","group":"Using AI","value":44,"unit":"%","source":"spot","note":""},{"id":29,"topic":"AI users vs. non-users","measure":"Plan to increase investment over the next year","group":"Not using AI","value":25,"unit":"%","source":"spot","note":"Sources disagree. The Q4 2026 Spotlight, Executive Summary, and December 15 U.S. Chamber press release report 25%. The December 16 U.S. Chamber article and the Justworks announcement report 24%. This chart uses 25%, the figure in the full quarterly report."},{"id":30,"topic":"AI users vs. non-users","measure":"Expect revenue to increase next year","group":"Using AI","value":62,"unit":"%","source":"spot","note":""},{"id":31,"topic":"AI users vs. non-users","measure":"Expect revenue to increase next year","group":"Not using AI","value":45,"unit":"%","source":"spot","note":""},{"id":32,"topic":"AI users vs. non-users","measure":"Plan to offer AI training or upskilling","group":"Using AI","value":58,"unit":"%","source":"spot","note":""},{"id":33,"topic":"AI users vs. non-users","measure":"Plan to offer AI training or upskilling","group":"Not using AI","value":14,"unit":"%","source":"spot","note":""},{"id":34,"topic":"AI users vs. non-users","measure":"Plan to increase investment over the next year","group":"Not using AI","value":24,"unit":"%","source":"art","note":"Conflicting published figure. The full Q4 2026 report gives 25%."},{"id":35,"topic":"AI users vs. non-users","measure":"Plan to increase investment over the next year","group":"Not using AI","value":24,"unit":"%","source":"jw","note":"Conflicting published figure. The full Q4 2026 report gives 25%."},{"id":36,"topic":"Workforce and training","measure":"Plan to offer AI training or upskilling","group":"All surveyed small businesses","value":47,"unit":"%","source":"spot","note":""},{"id":37,"topic":"By business size","measure":"Data analysis and reporting","group":"20 or more employees","value":40,"unit":"%","source":"spot","note":""},{"id":38,"topic":"By business size","measure":"Data analysis and reporting","group":"5 or fewer employees","value":22,"unit":"%","source":"spot","note":""},{"id":39,"topic":"By business size","measure":"Administrative tasks","group":"20 or more employees","value":32,"unit":"%","source":"spot","note":""},{"id":40,"topic":"By business size","measure":"Administrative tasks","group":"5 or fewer employees","value":21,"unit":"%","source":"spot","note":""},{"id":41,"topic":"By business size","measure":"Human resources and recruiting","group":"20 or more employees","value":27,"unit":"%","source":"spot","note":""},{"id":42,"topic":"By business size","measure":"Human resources and recruiting","group":"5 or fewer employees","value":7,"unit":"%","source":"spot","note":""},{"id":43,"topic":"By business size","measure":"Incorporating AI tools is a 2027 priority","group":"20 or more employees","value":29,"unit":"%","source":"spot","note":""},{"id":44,"topic":"By business size","measure":"Incorporating AI tools is a 2027 priority","group":"Fewer than 5 employees","value":18,"unit":"%","source":"spot","note":""},{"id":45,"topic":"By business size","measure":"Increasing revenue is a 2027 priority","group":"20 or more employees","value":35,"unit":"%","source":"spot","note":""},{"id":46,"topic":"By business size","measure":"Increasing revenue is a 2027 priority","group":"Fewer than 5 employees","value":49,"unit":"%","source":"spot","note":""},{"id":47,"topic":"By business size","measure":"Cite economic uncertainty as a top challenge","group":"20 or more employees","value":31,"unit":"%","source":"chal","note":""},{"id":48,"topic":"By business size","measure":"Cite economic uncertainty as a top challenge","group":"Fewer than 5 employees","value":44,"unit":"%","source":"chal","note":""},{"id":49,"topic":"By business size","measure":"No effect on workforce plans","group":"All surveyed small businesses","value":25,"unit":"%","source":"spot","note":"The Chamber's callout describes the 25% as small businesses. The surrounding section discusses the same workforce question for businesses that use or plan to use AI."},{"id":50,"topic":"By business size","measure":"No effect on workforce plans","group":"Fewer than 5 employees","value":33,"unit":"%","source":"spot","note":"The Chamber's callout describes the 25% as small businesses. The surrounding section discusses the same workforce question for businesses that use or plan to use AI."},{"id":51,"topic":"By owner generation","measure":"Currently using AI","group":"Gen Z or Millennial owners","value":78,"unit":"%","source":"spot","note":""},{"id":52,"topic":"By owner generation","measure":"Currently using AI","group":"Baby Boomer or older owners","value":66,"unit":"%","source":"spot","note":""},{"id":53,"topic":"By owner generation","measure":"Expect to increase revenue","group":"Gen Z or Millennial owners","value":66,"unit":"%","source":"key","note":""},{"id":54,"topic":"By owner generation","measure":"Expect to increase revenue","group":"Baby Boomer or older owners","value":49,"unit":"%","source":"key","note":""},{"id":55,"topic":"By owner generation","measure":"Expect to increase staffing","group":"Gen Z or Millennial owners","value":42,"unit":"%","source":"key","note":""},{"id":56,"topic":"By owner generation","measure":"Expect to increase staffing","group":"Baby Boomer or older owners","value":16,"unit":"%","source":"key","note":""},{"id":57,"topic":"By owner generation","measure":"Expect to increase investment","group":"Gen Z or Millennial owners","value":51,"unit":"%","source":"key","note":""},{"id":58,"topic":"By owner generation","measure":"Expect to increase investment","group":"Baby Boomer or older owners","value":20,"unit":"%","source":"key","note":""},{"id":59,"topic":"By owner generation","measure":"Plan to increase benefits","group":"Gen Z or Millennial owners","value":43,"unit":"%","source":"spot","note":""},{"id":60,"topic":"By owner generation","measure":"Plan to increase benefits","group":"Gen X owners","value":29,"unit":"%","source":"spot","note":""},{"id":61,"topic":"By owner generation","measure":"Plan to increase benefits","group":"Baby Boomer or older owners","value":17,"unit":"%","source":"spot","note":""},{"id":62,"topic":"By owner generation","measure":"No effect of AI strategy on workforce plans","group":"Baby Boomer or older owners","value":45,"unit":"%","source":"spot","note":""},{"id":63,"topic":"By sector","measure":"Reducing costs is a 2027 priority","group":"Manufacturing","value":38,"unit":"%","source":"spot","note":""},{"id":64,"topic":"By sector","measure":"Reducing costs is a 2027 priority","group":"Retail","value":25,"unit":"%","source":"spot","note":""},{"id":65,"topic":"By sector","measure":"Reducing costs is a 2027 priority","group":"Professional services","value":23,"unit":"%","source":"spot","note":""},{"id":66,"topic":"By sector","measure":"Incorporating AI tools is a 2027 priority","group":"Professional services","value":24,"unit":"%","source":"spot","note":""},{"id":67,"topic":"By sector","measure":"Incorporating AI tools is a 2027 priority","group":"Manufacturing","value":11,"unit":"%","source":"spot","note":""},{"id":68,"topic":"By sector","measure":"Cite cybersecurity as a top challenge","group":"Manufacturing","value":12,"unit":"%","source":"chal","note":""},{"id":69,"topic":"By sector","measure":"Cite cybersecurity as a top challenge","group":"Professional services","value":11,"unit":"%","source":"chal","note":""},{"id":70,"topic":"By sector","measure":"Cite cybersecurity as a top challenge","group":"Services","value":4,"unit":"%","source":"chal","note":""},{"id":71,"topic":"By sector","measure":"Cite cybersecurity as a top challenge","group":"Retail","value":2,"unit":"%","source":"chal","note":""},{"id":72,"topic":"By sector","measure":"Changed the types of entry-level jobs added","group":"Manufacturing","value":34,"unit":"%","source":"spot","note":""},{"id":73,"topic":"By sector","measure":"Changed the types of entry-level jobs added","group":"Services","value":18,"unit":"%","source":"spot","note":""},{"id":74,"topic":"By sector","measure":"Currently using AI","group":"Services","value":65,"unit":"%","source":"spot","note":"Other sectors: 75–81%, as reported by the Chamber."},{"id":75,"topic":"Current quarter compared with earlier quarters","measure":"Business is in good health","group":"Q4 2026","value":68,"unit":"%","source":"key","note":""},{"id":76,"topic":"Current quarter compared with earlier quarters","measure":"Business is in good health","group":"Q3 2026","value":71,"unit":"%","source":"key","note":""},{"id":77,"topic":"Current quarter compared with earlier quarters","measure":"Very good business health","group":"Q4 2026","value":32,"unit":"%","source":"key","note":""},{"id":78,"topic":"Current quarter compared with earlier quarters","measure":"Very good business health","group":"Q3 2026","value":35,"unit":"%","source":"key","note":""},{"id":79,"topic":"Current quarter compared with earlier quarters","measure":"Very comfortable with cash flow","group":"Q4 2026","value":17,"unit":"%","source":"key","note":""},{"id":80,"topic":"Current quarter compared with earlier quarters","measure":"Very comfortable with cash flow","group":"Q3 2026","value":22,"unit":"%","source":"key","note":""},{"id":81,"topic":"Current quarter compared with earlier quarters","measure":"Increased staff in the past year","group":"Q4 2026","value":20,"unit":"%","source":"key","note":"The Chamber also reports 28% for Q3 2025."},{"id":82,"topic":"Current quarter compared with earlier quarters","measure":"Increased staff in the past year","group":"Q3 2026","value":17,"unit":"%","source":"key","note":"The Chamber also reports 28% for Q3 2025."},{"id":83,"topic":"Current quarter compared with earlier quarters","measure":"Increased staff in the past year","group":"Q4 2025","value":23,"unit":"%","source":"key","note":"The Chamber also reports 28% for Q3 2025."},{"id":84,"topic":"Current quarter compared with earlier quarters","measure":"National economy is good","group":"Q4 2026","value":26,"unit":"%","source":"key","note":""},{"id":85,"topic":"Current quarter compared with earlier quarters","measure":"National economy is good","group":"Q3 2026","value":27,"unit":"%","source":"key","note":""},{"id":86,"topic":"Current quarter compared with earlier quarters","measure":"National economy is good","group":"Q4 2025","value":38,"unit":"%","source":"key","note":""},{"id":87,"topic":"Current quarter compared with earlier quarters","measure":"Local economy is good","group":"Q4 2026","value":31,"unit":"%","source":"key","note":""},{"id":88,"topic":"Current quarter compared with earlier quarters","measure":"Local economy is good","group":"Q3 2026","value":33,"unit":"%","source":"key","note":""},{"id":89,"topic":"Current quarter compared with earlier quarters","measure":"Local economy is good","group":"Q4 2025","value":43,"unit":"%","source":"key","note":""},{"id":90,"topic":"Current quarter compared with earlier quarters","measure":"National economy is very poor","group":"Q4 2026","value":19,"unit":"%","source":"key","note":""},{"id":91,"topic":"Current quarter compared with earlier quarters","measure":"National economy is very poor","group":"Q3 2026","value":14,"unit":"%","source":"key","note":""},{"id":92,"topic":"Current quarter compared with earlier quarters","measure":"Competition from smaller or local companies increased","group":"Q4 2026","value":27,"unit":"%","source":"key","note":""},{"id":93,"topic":"Current quarter compared with earlier quarters","measure":"Competition from smaller or local companies increased","group":"Q4 2025","value":34,"unit":"%","source":"key","note":""},{"id":94,"topic":"Current quarter compared with earlier quarters","measure":"Plan to increase investment next year","group":"Q4 2026","value":39,"unit":"%","source":"key","note":""},{"id":95,"topic":"Current quarter compared with earlier quarters","measure":"Plan to increase investment next year","group":"Q3 2026","value":38,"unit":"%","source":"key","note":""},{"id":96,"topic":"Current quarter compared with earlier quarters","measure":"Plan to increase investment next year","group":"Q4 2025","value":44,"unit":"%","source":"key","note":""},{"id":97,"topic":"Current quarter compared with earlier quarters","measure":"Anticipate increasing staff next year","group":"Q4 2026","value":32,"unit":"%","source":"key","note":""},{"id":98,"topic":"Current quarter compared with earlier quarters","measure":"Anticipate increasing staff next year","group":"Q3 2026","value":36,"unit":"%","source":"key","note":""},{"id":99,"topic":"Current quarter compared with earlier quarters","measure":"Anticipate increasing staff next year","group":"Q4 2025","value":42,"unit":"%","source":"key","note":""},{"id":100,"topic":"Current quarter compared with earlier quarters","measure":"Expect revenue to increase next year","group":"Q4 2026","value":58,"unit":"%","source":"key","note":""},{"id":101,"topic":"Current quarter compared with earlier quarters","measure":"Expect revenue to increase next year","group":"Q3 2026","value":62,"unit":"%","source":"key","note":""},{"id":102,"topic":"Current quarter compared with earlier quarters","measure":"Expect revenue to increase next year","group":"Q4 2025","value":65,"unit":"%","source":"key","note":""},{"id":103,"topic":"Current quarter compared with earlier quarters","measure":"Increased staff in the past year","group":"Q3 2025","value":28,"unit":"%","source":"key","note":""},{"id":104,"topic":"Business health","measure":"Comfortable with cash flow","group":"All surveyed small businesses","value":74,"unit":"%","source":"exec","note":""},{"id":105,"topic":"Business health","measure":"Spending increased time or resources on compliance","group":"All surveyed small businesses","value":29,"unit":"%","source":"key","note":""},{"id":106,"topic":"Current challenges","measure":"Inflation or economic uncertainty (combined)","group":"All surveyed small businesses","value":67,"unit":"%","source":"chal","note":""},{"id":107,"topic":"Current challenges","measure":"Inflation","group":"All surveyed small businesses","value":47,"unit":"%","source":"chal","note":""},{"id":108,"topic":"Current challenges","measure":"Economic uncertainty","group":"All surveyed small businesses","value":40,"unit":"%","source":"chal","note":""},{"id":109,"topic":"Priorities for 2027","measure":"Increasing revenue and sales","group":"All surveyed small businesses","value":45,"unit":"%","source":"spot","note":""},{"id":110,"topic":"Priorities for 2027","measure":"Reducing costs and improving efficiency","group":"All surveyed small businesses","value":28,"unit":"%","source":"spot","note":""},{"id":111,"topic":"Priorities for 2027","measure":"Improving the customer experience","group":"All surveyed small businesses","value":24,"unit":"%","source":"spot","note":""},{"id":112,"topic":"Priorities for 2027","measure":"Incorporating AI tools","group":"All surveyed small businesses","value":19,"unit":"%","source":"spot","note":""},{"id":113,"topic":"Current opportunities","measure":"Increasing customer base","group":"All surveyed small businesses","value":46,"unit":"%","source":"spot","note":""},{"id":114,"topic":"Current opportunities","measure":"Deepening relationships with existing customers","group":"All surveyed small businesses","value":28,"unit":"%","source":"spot","note":""},{"id":115,"topic":"Current opportunities","measure":"Expanding into new markets or locations","group":"All surveyed small businesses","value":19,"unit":"%","source":"spot","note":""},{"id":116,"topic":"Current opportunities","measure":"Pursuing technology improvements","group":"All surveyed small businesses","value":17,"unit":"%","source":"spot","note":""},{"id":117,"topic":"Plans to attract new talent","measure":"Offer more flexible working hours","group":"All surveyed small businesses","value":65,"unit":"%","source":"spot","note":""},{"id":118,"topic":"Plans to attract new talent","measure":"List pay range in job descriptions","group":"All surveyed small businesses","value":57,"unit":"%","source":"spot","note":""},{"id":119,"topic":"Plans to attract new talent","measure":"Offer current employees incentives for referrals","group":"All surveyed small businesses","value":56,"unit":"%","source":"spot","note":""},{"id":120,"topic":"Plans to attract new talent","measure":"Increase pay","group":"All surveyed small businesses","value":54,"unit":"%","source":"spot","note":""},{"id":121,"topic":"Planned changes to employee benefits","measure":"Keep benefits the same","group":"All surveyed small businesses","value":47,"unit":"%","source":"spot","note":""},{"id":122,"topic":"Planned changes to employee benefits","measure":"Increase benefits","group":"All surveyed small businesses","value":33,"unit":"%","source":"spot","note":""},{"id":123,"topic":"Planned changes to employee benefits","measure":"Decrease benefits","group":"All surveyed small businesses","value":5,"unit":"%","source":"spot","note":""},{"id":124,"topic":"Small Business Index score by region","measure":"National","group":"Q4 2026","value":70.5,"unit":"index","source":"reg","note":"The Chamber says the national score is unchanged from Q3 2026 (70.5) and up from 68.4 in Q4 2025."},{"id":125,"topic":"Small Business Index score by region","measure":"National","group":"Q3 2026","value":70.5,"unit":"index","source":"exec","note":"The Chamber says the national score is unchanged from Q3 2026 (70.5) and up from 68.4 in Q4 2025."},{"id":126,"topic":"Small Business Index score by region","measure":"National","group":"Q4 2025","value":68.4,"unit":"index","source":"exec","note":"The Chamber says the national score is unchanged from Q3 2026 (70.5) and up from 68.4 in Q4 2025."},{"id":127,"topic":"Small Business Index score by region","measure":"South","group":"Q4 2026","value":71.1,"unit":"index","source":"reg","note":""},{"id":128,"topic":"Small Business Index score by region","measure":"Midwest","group":"Q4 2026","value":70.7,"unit":"index","source":"reg","note":""},{"id":129,"topic":"Small Business Index score by region","measure":"Northeast","group":"Q4 2026","value":70.3,"unit":"index","source":"reg","note":""},{"id":130,"topic":"Small Business Index score by region","measure":"West","group":"Q4 2026","value":69.7,"unit":"index","source":"reg","note":""},{"id":131,"topic":"Region: Northeast","measure":"Good business health","group":"Q4 2026","value":68,"unit":"%","source":"reg","note":""},{"id":132,"topic":"Region: Northeast","measure":"Good business health","group":"Q3 2026","value":78,"unit":"%","source":"reg","note":""},{"id":133,"topic":"Region: Northeast","measure":"Comfortable with cash flow","group":"Q4 2026","value":74,"unit":"%","source":"reg","note":""},{"id":134,"topic":"Region: Northeast","measure":"Comfortable with cash flow","group":"Q3 2026","value":83,"unit":"%","source":"reg","note":""},{"id":135,"topic":"Region: Northeast","measure":"Expect to increase revenue","group":"Q4 2026","value":59,"unit":"%","source":"reg","note":""},{"id":136,"topic":"Region: Northeast","measure":"Expect to increase revenue","group":"Q3 2026","value":69,"unit":"%","source":"reg","note":""},{"id":137,"topic":"Region: Midwest","measure":"Good business health","group":"Q4 2026","value":69,"unit":"%","source":"reg","note":""},{"id":138,"topic":"Region: Midwest","measure":"Good business health","group":"Q3 2026","value":76,"unit":"%","source":"reg","note":""},{"id":139,"topic":"Region: Midwest","measure":"Comfortable with cash flow","group":"Q4 2026","value":65,"unit":"%","source":"reg","note":""},{"id":140,"topic":"Region: Midwest","measure":"Comfortable with cash flow","group":"Q3 2026","value":77,"unit":"%","source":"reg","note":""},{"id":141,"topic":"Region: South","measure":"Comfortable with cash flow","group":"Q4 2026","value":79,"unit":"%","source":"reg","note":""},{"id":142,"topic":"Region: South","measure":"Comfortable with cash flow","group":"Q3 2026","value":70,"unit":"%","source":"reg","note":""},{"id":143,"topic":"Region: West","measure":"Good business health","group":"Q4 2026","value":66,"unit":"%","source":"reg","note":""},{"id":144,"topic":"Region: West","measure":"Comfortable with cash flow","group":"Q4 2026","value":72,"unit":"%","source":"reg","note":""},{"id":145,"topic":"Region: West","measure":"Comfortable with cash flow","group":"Q3 2026","value":63,"unit":"%","source":"reg","note":""},{"id":146,"topic":"Region: West","measure":"Expect to increase revenue","group":"Q4 2026","value":50,"unit":"%","source":"reg","note":""},{"id":147,"topic":"Region: West","measure":"Expect to increase revenue","group":"Q3 2026","value":59,"unit":"%","source":"reg","note":""},{"id":148,"topic":"Survey sample: Respondents by sector","measure":"Manufacturing and Resources","group":"Respondents","value":19,"unit":"%","source":"meth","note":""},{"id":149,"topic":"Survey sample: Respondents by sector","measure":"Services","group":"Respondents","value":25,"unit":"%","source":"meth","note":""},{"id":150,"topic":"Survey sample: Respondents by sector","measure":"Retail","group":"Respondents","value":23,"unit":"%","source":"meth","note":""},{"id":151,"topic":"Survey sample: Respondents by sector","measure":"Professional services","group":"Respondents","value":29,"unit":"%","source":"meth","note":""},{"id":152,"topic":"Survey sample: Respondents by sector","measure":"Other","group":"Respondents","value":5,"unit":"%","source":"meth","note":""},{"id":153,"topic":"Survey sample: Respondents by number of employees","measure":"1–4 employees","group":"Respondents","value":63,"unit":"%","source":"meth","note":""},{"id":154,"topic":"Survey sample: Respondents by number of employees","measure":"5–19 employees","group":"Respondents","value":26,"unit":"%","source":"meth","note":""},{"id":155,"topic":"Survey sample: Respondents by number of employees","measure":"20–99 employees","group":"Respondents","value":9,"unit":"%","source":"meth","note":""},{"id":156,"topic":"Survey sample: Respondents by number of employees","measure":"100+ employees","group":"Respondents","value":2,"unit":"%","source":"meth","note":""},{"id":157,"topic":"Survey sample: Respondents by region","measure":"Northeast","group":"Respondents","value":19,"unit":"%","source":"meth","note":""},{"id":158,"topic":"Survey sample: Respondents by region","measure":"Midwest","group":"Respondents","value":20,"unit":"%","source":"meth","note":""},{"id":159,"topic":"Survey sample: Respondents by region","measure":"South","group":"Respondents","value":36,"unit":"%","source":"meth","note":""},{"id":160,"topic":"Survey sample: Respondents by region","measure":"West","group":"Respondents","value":26,"unit":"%","source":"meth","note":""}],"charts":[{"id":"adoption","tab":"adoption","title":"AI adoption status","desc":"The Chamber reports these three groups. Values are weighted survey percentages.","series":["All surveyed small businesses"],"unit":"%","rows":[{"label":"Currently using AI","ids":[0]},{"label":"Not using AI, but plans to","ids":[1]},{"label":"No plans to use AI","ids":[2]}]},{"id":"uses","tab":"adoption","title":"Most common uses of AI","desc":"Only the four leading uses were reported in the text. Click a bar for details.","series":["As reported by the U.S. Chamber"],"unit":"%","rows":[{"label":"Social media and marketing content","ids":[3]},{"label":"Research and innovation","ids":[4]},{"label":"Data analysis and reporting","ids":[5]},{"label":"Administrative tasks","ids":[6]}]},{"id":"workforce","tab":"adoption","title":"Expected effects of AI on the workforce","desc":"Base: small businesses that use AI or plan to use it. Respondents could report different effects; do not treat these as mutually exclusive.","series":["Uses or plans to use AI"],"unit":"%","rows":[{"label":"Higher productivity with the same headcount","ids":[7]},{"label":"More flexible work arrangements","ids":[8]},{"label":"No effect on workforce plans","ids":[9]},{"label":"New roles created","ids":[10]},{"label":"Increase headcount to meet new demand","ids":[11]},{"label":"Cut headcount and achieve the same results","ids":[12]},{"label":"Replace full-time employees with part-time workers or contractors","ids":[13]}]},{"id":"hiring","tab":"adoption","title":"Changes in hiring related to AI","desc":"The first item is reported for businesses that use AI or plan to use it. The source lists the other changes in the same section.","series":["As reported by the U.S. Chamber"],"unit":"%","rows":[{"label":"Prioritize critical thinking and communication over technical skills","ids":[14]},{"label":"Changed existing job descriptions","ids":[15]},{"label":"Listed AI skills as a requirement for entry-level positions","ids":[16]},{"label":"Changed the types of entry-level jobs added","ids":[17]},{"label":"Phased out specific types of roles","ids":[18]},{"label":"Reduced or eliminated entry-level jobs hired for","ids":[19]}]},{"id":"adopters","tab":"compare","title":"Businesses using AI compared with businesses not using AI","desc":"These are comparisons between groups. The survey figures do not show that using AI caused the differences.","series":["Using AI","Not using AI"],"unit":"%","rows":[{"label":"National economy is good","ids":[20,21]},{"label":"Local economy is good","ids":[22,23]},{"label":"Increased hiring over the past year","ids":[24,25]},{"label":"Plan to increase hiring over the next year","ids":[26,27]},{"label":"Plan to increase investment over the next year","ids":[28,29]},{"label":"Expect revenue to increase next year","ids":[30,31]},{"label":"Plan to offer AI training or upskilling","ids":[32,33]}]},{"id":"size-ai","tab":"segments","title":"AI uses by business size","desc":"The Chamber compares businesses with twenty or more employees and those with five or fewer employees.","series":["20 or more employees","5 or fewer employees"],"unit":"%","rows":[{"label":"Data analysis and reporting","ids":[37,38]},{"label":"Administrative tasks","ids":[39,40]},{"label":"Human resources and recruiting","ids":[41,42]}],"cat":"size"},{"id":"size-priorities","tab":"segments","title":"2027 priorities by business size","desc":"Here the Chamber compares businesses with fewer than five employees to those with twenty or more.","series":["20 or more employees","Fewer than 5 employees"],"unit":"%","rows":[{"label":"Incorporating AI tools is a 2027 priority","ids":[43,44]},{"label":"Increasing revenue is a 2027 priority","ids":[45,46]}],"cat":"size"},{"id":"size-other","tab":"segments","title":"Other published comparisons by business size","desc":"Only some measures were published for these groups.","series":["20 or more employees","Fewer than 5 employees"],"unit":"%","rows":[{"label":"Cite economic uncertainty as a top challenge","ids":[47,48]}],"cat":"size"},{"id":"size-noeffect","tab":"segments","title":"Expect AI strategy to have no effect on workforce plans","desc":"The Chamber reports 25% overall and 33% for businesses with fewer than five employees.","series":["All surveyed small businesses","Fewer than 5 employees"],"unit":"%","rows":[{"label":"No effect on workforce plans","ids":[49,50]}],"cat":"size"},{"id":"gen-ai","tab":"segments","title":"AI adoption by owner generation","desc":"Published adoption figures for two generations of owners.","series":["Gen Z or Millennial owners","Baby Boomer or older owners"],"unit":"%","rows":[{"label":"Currently using AI","ids":[51,52]}],"cat":"generation"},{"id":"gen-expectations","tab":"segments","title":"Expectations for the next year by owner generation","desc":"Baby Boomer or older owners are less likely to expect increases.","series":["Gen Z or Millennial owners","Baby Boomer or older owners"],"unit":"%","rows":[{"label":"Expect to increase revenue","ids":[53,54]},{"label":"Expect to increase staffing","ids":[55,56]},{"label":"Expect to increase investment","ids":[57,58]}],"cat":"generation"},{"id":"gen-benefits","tab":"segments","title":"Plan to increase benefits, by owner generation","desc":"Published generational breakdown.","series":["Gen Z or Millennial owners","Gen X owners","Baby Boomer or older owners"],"unit":"%","rows":[{"label":"Plan to increase benefits","ids":[59,60,61]}],"cat":"generation"},{"id":"gen-noeffect","tab":"segments","title":"Expect AI strategy to have no effect on workforce plans","desc":"Published figure for businesses owned by Baby Boomers or older generations.","series":["Baby Boomer or older owners"],"unit":"%","rows":[{"label":"No effect of AI strategy on workforce plans","ids":[62]}],"cat":"generation"},{"id":"sector-cost","tab":"segments","title":"2027 priorities by sector","desc":"Selected sectors reported by the Chamber.","series":["Manufacturing","Retail","Professional services"],"unit":"%","rows":[{"label":"Reducing costs is a 2027 priority","ids":[63,64,65]}],"cat":"sector"},{"id":"sector-ai","tab":"segments","title":"AI as a 2027 priority, by sector","desc":"The Chamber reported this measure only for these two sectors in the text.","series":["Professional services","Manufacturing"],"unit":"%","rows":[{"label":"Incorporating AI tools is a 2027 priority","ids":[66,67]}],"cat":"sector"},{"id":"sector-cyber","tab":"segments","title":"Cite cybersecurity as a top challenge, by sector","desc":"The only reported sector breakdown specifically concerning cybersecurity.","series":["Manufacturing","Professional services","Services","Retail"],"unit":"%","rows":[{"label":"Cite cybersecurity as a top challenge","ids":[68,69,70,71]}],"cat":"sector"},{"id":"sector-hiring","tab":"segments","title":"Changed entry-level job types, by sector","desc":"Selected sectors reported by the Chamber.","series":["Manufacturing","Services"],"unit":"%","rows":[{"label":"Changed the types of entry-level jobs added","ids":[72,73]}],"cat":"sector"},{"id":"sector-adoption","tab":"segments","title":"Current AI use, by sector","desc":"The Chamber reports service businesses at 65% and says other sectors range from 75% to 81%. It does not give a separate figure for each other sector in the text.","series":["Services"],"unit":"%","rows":[{"label":"Currently using AI","ids":[74]}],"cat":"sector"},{"id":"trends","tab":"business","title":"Current quarter compared with earlier quarters","desc":"Published comparisons only. A missing bar means the earlier value was not stated in the retrieved text.","series":["Q4 2026","Q3 2026","Q4 2025"],"unit":"%","rows":[{"label":"Business is in good health","ids":[75,76,null]},{"label":"Very good business health","ids":[77,78,null]},{"label":"Very comfortable with cash flow","ids":[79,80,null]},{"label":"Increased staff in the past year","ids":[81,82,83]},{"label":"National economy is good","ids":[84,85,86]},{"label":"Local economy is good","ids":[87,88,89]},{"label":"National economy is very poor","ids":[90,91,null]},{"label":"Competition from smaller or local companies increased","ids":[92,null,93]},{"label":"Plan to increase investment next year","ids":[94,95,96]},{"label":"Anticipate increasing staff next year","ids":[97,98,99]},{"label":"Expect revenue to increase next year","ids":[100,101,102]}]},{"id":"challenges","tab":"business","title":"Current challenges","desc":"Inflation and economic uncertainty are among the reported top challenges. The combined figure is not the sum of the two, because respondents could name both.","series":["All surveyed small businesses"],"unit":"%","rows":[{"label":"Inflation or economic uncertainty (combined)","ids":[106]},{"label":"Inflation","ids":[107]},{"label":"Economic uncertainty","ids":[108]}]},{"id":"priorities","tab":"business","title":"Priorities for 2027","desc":"Leading priorities reported for 2027.","series":["All surveyed small businesses"],"unit":"%","rows":[{"label":"Increasing revenue and sales","ids":[109]},{"label":"Reducing costs and improving efficiency","ids":[110]},{"label":"Improving the customer experience","ids":[111]},{"label":"Incorporating AI tools","ids":[112]}]},{"id":"opportunities","tab":"business","title":"Current opportunities","desc":"Where small businesses see their biggest opportunities.","series":["All surveyed small businesses"],"unit":"%","rows":[{"label":"Increasing customer base","ids":[113]},{"label":"Deepening relationships with existing customers","ids":[114]},{"label":"Expanding into new markets or locations","ids":[115]},{"label":"Pursuing technology improvements","ids":[116]}]},{"id":"talent","tab":"business","title":"Plans to attract new talent","desc":"Actions businesses plan to take to attract talent.","series":["All surveyed small businesses"],"unit":"%","rows":[{"label":"Offer more flexible working hours","ids":[117]},{"label":"List pay range in job descriptions","ids":[118]},{"label":"Offer current employees incentives for referrals","ids":[119]},{"label":"Increase pay","ids":[120]}]},{"id":"benefits","tab":"business","title":"Planned changes to employee benefits","desc":"Employee benefit plans reported by the Chamber.","series":["All surveyed small businesses"],"unit":"%","rows":[{"label":"Keep benefits the same","ids":[121]},{"label":"Increase benefits","ids":[122]},{"label":"Decrease benefits","ids":[123]}]},{"id":"regional-index","tab":"regions","title":"Small Business Index score by region","desc":"Modeled index score, not a percentage.","series":["Q4 2026","Q3 2026","Q4 2025"],"unit":"index","rows":[{"label":"National","ids":[124,125,126]},{"label":"South","ids":[127,null,null]},{"label":"Midwest","ids":[128,null,null]},{"label":"Northeast","ids":[129,null,null]},{"label":"West","ids":[130,null,null]}]},{"id":"regional-ne","tab":"regions","title":"Northeast","desc":"Published regional comparisons.","series":["Q4 2026","Q3 2026"],"unit":"%","rows":[{"label":"Good business health","ids":[131,132]},{"label":"Comfortable with cash flow","ids":[133,134]},{"label":"Expect to increase revenue","ids":[135,136]}],"cat":"Northeast"},{"id":"regional-mw","tab":"regions","title":"Midwest","desc":"Published regional comparisons.","series":["Q4 2026","Q3 2026"],"unit":"%","rows":[{"label":"Good business health","ids":[137,138]},{"label":"Comfortable with cash flow","ids":[139,140]}],"cat":"Midwest"},{"id":"regional-s","tab":"regions","title":"South","desc":"The Chamber also says seven in ten Southern businesses report good business health, in line with last quarter.","series":["Q4 2026","Q3 2026"],"unit":"%","rows":[{"label":"Comfortable with cash flow","ids":[141,142]}],"cat":"South"},{"id":"regional-w","tab":"regions","title":"West","desc":"Published regional comparisons.","series":["Q4 2026","Q3 2026"],"unit":"%","rows":[{"label":"Good business health","ids":[143,null]},{"label":"Comfortable with cash flow","ids":[144,145]},{"label":"Expect to increase revenue","ids":[146,147]}],"cat":"West"},{"id":"sample-sector","tab":"data","title":"Respondents by sector","desc":"Survey composition. This does not provide AI results for every sector.","series":["Respondents"],"unit":"%","rows":[{"label":"Manufacturing and Resources","ids":[148]},{"label":"Services","ids":[149]},{"label":"Retail","ids":[150]},{"label":"Professional services","ids":[151]},{"label":"Other","ids":[152]}],"cat":"sample"},{"id":"sample-size","tab":"data","title":"Respondents by number of employees","desc":"Survey composition.","series":["Respondents"],"unit":"%","rows":[{"label":"1–4 employees","ids":[153]},{"label":"5–19 employees","ids":[154]},{"label":"20–99 employees","ids":[155]},{"label":"100+ employees","ids":[156]}],"cat":"sample"},{"id":"sample-region","tab":"data","title":"Respondents by region","desc":"Survey composition.","series":["Respondents"],"unit":"%","rows":[{"label":"Northeast","ids":[157]},{"label":"Midwest","ids":[158]},{"label":"South","ids":[159]},{"label":"West","ids":[160]}],"cat":"sample"}]};
+const {SRC,obs,charts} = DATA;
+const $ = s => document.querySelector(s);
+const esc = v => String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const link = k => '<a href="'+esc(SRC[k].url)+'" target="_blank" rel="noopener noreferrer">'+esc(SRC[k].name)+'</a>';
+const fmt = o => o.unit==="%" ? o.value+"%" : String(o.value);
+const colors=["var(--chart-1)","var(--chart-2)","var(--chart-3)","var(--chart-6)"];
+const state={tab:"adoption",sort:{},segment:"size",region:"All",jurisdiction:"All",topic:"All",query:"",tableSort:"default",page:0,selected:0,checks:[false,false,false,false,false]};
+
+const root=document.documentElement;
+let saved=null;
+try{saved=localStorage.getItem("metroiq-theme");}catch(e){}
+function setTheme(t){root.setAttribute("data-theme",t);try{localStorage.setItem("metroiq-theme",t);}catch(e){}}
+setTheme(saved||((window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"));
+$("#theme-toggle").addEventListener("click",()=>setTheme(root.getAttribute("data-theme")==="dark"?"light":"dark"));
+
+function seg(name,options,current){
+ return '<div class="seg">'+options.map(([v,l])=>'<button type="button" data-control="'+name+'" data-value="'+esc(v)+'" class="'+(v===current?"active":"")+'" aria-pressed="'+(v===current)+'">'+esc(l)+'</button>').join("")+'</div>';
+}
+function chartHTML(c){
+ const sorting=state.sort[c.id]||"default";
+ let rows=c.rows.map((r,i)=>({...r,i}));
+ if(sorting==="desc") rows.sort((a,b)=>obs[b.ids[0]].value-obs[a.ids[0]].value);
+ if(sorting==="gap"&&c.series.length>1){
+   const gap=r=>r.ids[1]===null?-Infinity:Math.abs(obs[r.ids[0]].value-obs[r.ids[1]].value);
+   rows.sort((a,b)=>gap(b)-gap(a));
+ }
+ const multi=c.series.length>1;
+ const source=obs[c.rows[0].ids.find(x=>x!==null)].source;
+ let html='<section class="card" data-chart="'+c.id+'"><div class="panel-head"><div><h2>'+esc(c.title)+'</h2><p>'+esc(c.desc)+'</p></div>';
+ if(c.rows.length>2){
+   const opts=[["default","Reported order"],["desc","Highest first"]];
+   if(multi)opts.push(["gap","Largest gap"]);
+   html+='<select aria-label="Sort '+esc(c.title)+'" data-sort="'+c.id+'">'+opts.map(([v,l])=>'<option value="'+v+'" '+(sorting===v?"selected":"")+'>'+l+'</option>').join("")+'</select>';
+ }
+ html+='</div><div class="bar-list">';
+ for(const r of rows){
+   const active=r.ids.includes(state.selected);
+   const first=r.ids.find(x=>x!==null);
+   html+='<button type="button" class="bar-row '+(active?"selected":"")+'" data-obs="'+first+'" data-chartid="'+c.id+'" aria-pressed="'+active+'"><div class="bar-top"><span class="bar-label">'+esc(r.label)+'</span>';
+   if(!multi)html+='<span class="mono">'+esc(fmt(obs[first]))+'</span>';
+   else if(r.ids.length===2&&r.ids[0]!==null&&r.ids[1]!==null){
+     const d=Math.round((obs[r.ids[0]].value-obs[r.ids[1]].value)*10)/10;
+     html+='<span class="mono muted" style="font-size:11px;">'+(d>0?"+":"")+d+(c.unit==="%"?" pp":" pts")+'</span>';
+   }
+   html+='</div>';
+   r.ids.forEach((id,j)=>{
+     const o=id===null?null:obs[id];
+     const bar=o?'<div class="track"><div class="fill" style="width:'+Math.min(100,o.value)+'%;background:'+colors[j]+'"></div></div>':'<div class="track" style="flex:1;background:transparent;border:1px dashed var(--border);"></div>';
+     if(multi)html+='<div class="pair"><span class="series-name">'+esc(c.series[j])+'</span>'+bar+'<span class="v mono" title="'+(o?"":"Not reported")+'">'+(o?esc(fmt(o)):"—")+'</span></div>';
+     else html+=bar;
+   });
+   html+='</button>';
+ }
+ html+='</div><div class="legend">';
+ if(multi)c.series.forEach((s,j)=>html+='<span class="legend-item"><span class="swatch" style="background:'+colors[j]+'"></span>'+esc(s)+'</span>');
+ html+='<span>'+(c.unit==="%"?"Bars are on a 0–100% scale.":"Index scores; scale 0–100.")+'</span>';
+ if(c.series.length===2)html+='<span>Difference: first group minus second group.</span>';
+ html+='</div><div class="src muted">Source: '+link(source)+'</div></section>';
+ return html;
+}
+
+const policies=[
+ {j:"California",title:"Browser-based opt-out preference signals",date:"January 1, 2027",dateLabel:"Effective January 1, 2027",text:"The California Opt Me Out Act requires browsers to include a built-in opt-out preference signal, allowing consumers to tell websites not to sell or share their personal information. CalPrivacy plans to publish consumer guidance in early 2027.",src:["cal"],check:"Limit access to what each task needs."},
+ {j:"California",title:"Automated decisionmaking technology",date:"January 1, 2027",dateLabel:"Effective January 1, 2027",text:"Consumers must receive notice and an opportunity to opt out before a business uses automated decisionmaking technology for a significant decision, subject to certain exceptions. Consumers can also ask how the technology was used. Examples include employment, housing, lending, education, and health care.",src:["cal"],check:"Set approval rules by consequence."},
+ {j:"California",title:"Expanded deletion rights",date:"January 1, 2027",dateLabel:"Effective January 1, 2027",text:"When a consumer requests deletion, covered businesses must delete all personal information about that consumer, whether it came from the consumer, a data broker, or another source. Online-only businesses with a direct consumer relationship must also provide an online way to submit CCPA requests.",src:["cal"],check:"Test deletion and exit."},
+ {j:"California",title:"Faster data broker deletion requests",date:"January 1, 2027",dateLabel:"Effective January 1, 2027",text:"Data brokers must process requests made through California's Delete Request and Opt-out Platform (DROP) at least every 30 days, instead of every 45 days.",src:["cal"],check:"Test deletion and exit."},
+ {j:"South Korea",title:"Responsibility for AI agents",date:"December 28, 2026",dateLabel:"Guidance published December 28, 2026",text:"South Korea's Personal Information Protection Commission says companies are generally responsible for data protection when their AI agents process personal information autonomously. Responsibility could shift if users intentionally instruct agents to process personal data unlawfully. The guidelines also apply to foreign firms serving users in South Korea.",src:["yna"],check:"Make a one-page inventory."},
+ {j:"South Korea",title:"Minimum necessary data and records",date:"December 28, 2026",dateLabel:"Guidance published December 28, 2026",text:"Yonhap reports that agents should receive only the personal information necessary for their task. MetroIQ recommends documenting what data a tool uses and why.",src:["yna"],check:"Limit access to what each task needs."},
+ {j:"South Korea",title:"Memory and user control",date:"December 28, 2026",dateLabel:"Guidance published December 28, 2026",text:"Tell users what personal data an AI agent remembers and uses, and allow them to view, correct, or delete that information.",src:["yna"],check:"Test deletion and exit."},
+ {j:"South Korea",title:"Approval before high-risk actions",date:"December 28, 2026",dateLabel:"Guidance published December 28, 2026",text:"Yonhap reports that businesses should obtain human approval before high-risk or irreversible actions, such as payments. This can include an approval step before a tool executes a payment.",src:["yna"],check:"Set approval rules by consequence."}
+];
+const checks=[
+ ["Make a one-page inventory","List the AI tools your team uses, the task each performs, the data involved, and who manages the account."],
+ ["Decide which data needs a private environment","Ask vendors where data is stored and processed, whether it trains models, how long it is retained, and which outside services receive it."],
+ ["Give each tool only the access it needs","Start with read-only access where possible and expand permissions only for a specific task."],
+ ["Set approval rules by consequence","Require a person to approve refunds, payments, pricing changes, and decisions about hiring, housing, or credit."],
+ ["Test deletion and exit","Trace where a sample customer record could be copied, and confirm how to export and delete your data."]
+];
+
+function privacyHTML(){
+ let h='<section class="card"><div class="panel-head"><div><h2>Privacy developments discussed in the article</h2><p>These sources describe rules and guidance. They do not provide a statistical dataset.</p></div>'+seg("jurisdiction",[["All","All"],["California","California"],["South Korea","South Korea"]],state.jurisdiction)+'</div>';
+ h+='<p class="small muted" style="margin:0">Related owner checks below are MetroIQ suggestions linking each development to the article.</p></section>';
+ for(const p of policies.filter(p=>state.jurisdiction==="All"||p.j===state.jurisdiction)){
+   h+='<section class="card policy"><span class="badge">'+esc(p.j)+'</span> <span class="small muted mono">'+esc(p.dateLabel)+'</span><h2>'+esc(p.title)+'</h2><p>'+esc(p.text)+'</p><p class="muted small">Related check: '+esc(p.check)+'</p><div class="src muted">'+p.src.map(link).join(" · ")+'</div></section>';
+ }
+ if(state.jurisdiction!=="South Korea"){
+   h+='<section class="card policy"><span class="badge">California</span><h2>Who does the CCPA apply to?</h2><p>As stated by the California Attorney General, the CCPA applies to for-profit businesses doing business in California that meet any of these criteria:</p><ul><li>Gross annual revenue above the applicable statutory threshold (see current CCPA guidance).</li><li>Buy, sell, or share the personal information of 100,000 or more California residents or households.</li><li>Derive 50% or more of annual revenue from selling California residents’ personal information.</li></ul><p class="small muted">These are legal thresholds, not survey statistics.</p><div class="src muted">'+link("ccpa")+'</div></section>';
+ }
+ h+='<section class="card"><div class="panel-head"><div><h2>Five checks before connecting another AI tool</h2><p>Recommendations from MetroIQ’s article. This checklist is for personal review and does not assess legal compliance.</p></div><span id="check-count" class="mono small">'+state.checks.filter(Boolean).length+' / 5</span></div><ul class="checklist">';
+ checks.forEach((c,i)=>h+='<li><label><input type="checkbox" data-check="'+i+'" '+(state.checks[i]?"checked":"")+'><span><strong>'+esc(c[0])+'</strong><br><span class="muted">'+esc(c[1])+'</span></span></label></li>');
+ h+='</ul></section><p class="small muted">This information is general and is not legal advice.</p>';
+ return h;
+}
+
+function filtered(){
+ const q=state.query.trim().toLowerCase();
+ let a=obs.filter(o=>(state.topic==="All"||o.topic===state.topic)&&(!q||[o.topic,o.measure,o.group,fmt(o),SRC[o.source].name,o.note].join(" ").toLowerCase().includes(q)));
+ if(state.tableSort==="desc")a=[...a].sort((x,y)=>y.value-x.value);
+ if(state.tableSort==="asc")a=[...a].sort((x,y)=>x.value-y.value);
+ return a;
+}
+function csv(rows){
+ const q=v=>{let s=String(v);if(/^[=+@-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+ return [["topic","measure","group_or_base","value","unit","source","source_url","note"],...rows.map(o=>[o.topic,o.measure,o.group,o.value,o.unit,SRC[o.source].name,SRC[o.source].url,o.note])].map(r=>r.map(q).join(",")).join("\r\n");
+}
+function download(rows,name){
+ const blob=new Blob(["\ufeff"+csv(rows)],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function tableHTML(){
+ const a=filtered(), size=20, pages=Math.max(1,Math.ceil(a.length/size));
+ state.page=Math.max(0,Math.min(state.page,pages-1));
+ const part=a.slice(state.page*size,(state.page+1)*size);
+ let h='<p class="small muted">'+a.length+' figures · Page '+(state.page+1)+' of '+pages+'</p><div class="table-wrap"><table class="data"><thead><tr><th>Measure</th><th>Group or period</th><th>Value</th><th>Source</th></tr></thead><tbody>';
+ for(const o of part)h+='<tr><td><button type="button" data-obs="'+o.id+'">'+esc(o.measure)+'</button><div class="muted">'+esc(o.topic)+'</div>'+(o.note.startsWith("Sources disagree")||o.note.startsWith("Conflicting")?'<div style="color:var(--primary)">Conflicting published figures</div>':"")+'</td><td>'+esc(o.group)+'</td><td class="mono">'+esc(fmt(o))+'</td><td>'+link(o.source)+'</td></tr>';
+ if(!part.length)h+='<tr><td colspan="4">No figures match these filters.</td></tr>';
+ h+='</tbody></table></div><div class="pager"><button class="btn" type="button" data-page="-1" '+(state.page===0?"disabled":"")+'>Previous</button><button class="btn" type="button" id="export-filtered" '+(a.length?"":"disabled")+'>Download filtered CSV</button><button class="btn" type="button" data-page="1" '+(state.page>=pages-1?"disabled":"")+'>Next</button></div>';
+ return h;
+}
+function dataHTML(){
+ const topics=[...new Set(obs.map(o=>o.topic))];
+ return '<div class="notice">'+esc(obs.find(o=>o.note.startsWith("Sources disagree")).note)+'</div>'+
+ '<section class="card"><div class="panel-head"><div><h2>All transcribed survey figures</h2><p>MetroIQ compiled these CSV values from published text. This is not the Chamber’s raw dataset.</p></div></div>'+
+ '<div class="controls"><input type="search" id="query" aria-label="Search figures" placeholder="Search measures, groups, or sources" value="'+esc(state.query)+'">'+
+ '<select id="topic" aria-label="Filter by topic"><option value="All">All topics</option>'+topics.map(t=>'<option '+(state.topic===t?"selected":"")+'>'+esc(t)+'</option>').join("")+'</select>'+
+ '<select id="table-sort" aria-label="Sort table"><option value="default">Original order</option><option value="desc" '+(state.tableSort==="desc"?"selected":"")+'>Value: high to low</option><option value="asc" '+(state.tableSort==="asc"?"selected":"")+'>Value: low to high</option></select></div>'+
+ '<div id="table-area">'+tableHTML()+'</div></section>'+
+ '<section class="card"><div class="panel-head"><div><h2>Survey methodology</h2></div></div><p class="small">Ipsos conducted the survey online in English from October 12–26, 2026, among 751 U.S. small business owners and operators aged 18 and older. The study defines small businesses as companies with 500 or fewer employees that are not sole proprietorships. Responses were weighted, and the sample came from online panels.</p><p class="small">The Chamber reports a credibility interval of ±4.4 percentage points for all respondents and lists ±5.9 points after a design-effect adjustment. Its adjustment line lists n=759, while the main sample description gives 751; we retain the reported intervals without recalculation. The Chamber notes that figures may not sum to 100 because of rounding.</p><div class="src muted">'+link("meth")+'</div></section>'+
+ charts.filter(c=>c.cat==="sample").map(chartHTML).join("")+
+ '<section class="card"><div class="panel-head"><div><h2>Sources</h2></div></div><ul class="small">'+Object.keys(SRC).map(k=>'<li>'+link(k)+'</li>').join("")+'<li><a href="'+esc("https://www.uschamber.com/small-business/small-business-index-q4-2026/small-business-data-explorer")+'" target="_blank" rel="noopener noreferrer">U.S. Chamber Small Business Data Explorer</a></li></ul></section>';
+}
+
+function renderInspector(){
+ const o=obs[state.selected];
+ const c=charts.find(c=>c.rows.some(r=>r.ids.includes(o.id)));
+ let h='<div class="mini-title">Selected figure</div><span class="badge">'+esc(o.topic)+'</span><h3>'+esc(o.measure)+'</h3>';
+ if(c){
+   const r=c.rows.find(r=>r.ids.includes(o.id));
+   if(r.ids.length>1){
+     h+=r.ids.map((id,j)=>'<div style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--border-soft);"><span>'+esc(c.series[j])+'</span><strong class="mono">'+(id===null?'<span class="muted">Not reported</span>':esc(fmt(obs[id])))+'</strong></div>').join("");
+     const notes=[...new Set(r.ids.filter(id=>id!==null).map(id=>obs[id].note).filter(Boolean))];
+     h+=notes.map(n=>'<p class="small">'+esc(n)+'</p>').join("");
+   }else h+='<div class="big mono">'+esc(fmt(o))+'</div><div class="small muted">'+esc(o.group)+'</div>'+(o.note?'<p class="small">'+esc(o.note)+'</p>':"");
+ }else{
+   h+='<div class="big mono">'+esc(fmt(o))+'</div><div class="small muted">'+esc(o.group)+'</div>'+(o.note?'<p class="small">'+esc(o.note)+'</p>':"");
+ }
+ h+='<div class="src"><span class="muted">Source: </span>'+link(o.source)+'</div>';
+ $("#inspector").innerHTML=h;
+}
+
+function render(){
+ let h="";
+ if(state.tab==="adoption")h=charts.filter(c=>c.tab==="adoption").map(chartHTML).join("");
+ if(state.tab==="compare")h='<div class="notice">'+esc(obs.find(o=>o.note.startsWith("Sources disagree")).note)+'</div>'+charts.filter(c=>c.tab==="compare").map(chartHTML).join("");
+ if(state.tab==="segments")h='<section class="card"><div class="panel-head" style="margin:0;padding:0;border:0"><div><h2>Compare published business segments</h2><p>The Chamber published only selected breakdowns. Switching groups shows the comparisons available for that type of segment.</p></div>'+seg("segment",[["size","Business size"],["generation","Owner generation"],["sector","Sector"]],state.segment)+'</div></section>'+charts.filter(c=>c.tab==="segments"&&c.cat===state.segment).map(chartHTML).join("");
+ if(state.tab==="business")h=charts.filter(c=>c.tab==="business").map(chartHTML).join("");
+ if(state.tab==="regions"){
+   h='<section class="card"><div class="panel-head" style="margin:0;padding:0;border:0"><div><h2>Regional view</h2><p>General business conditions; regional AI adoption figures were not reported in the retrieved text.</p></div>'+seg("region",["All","Northeast","Midwest","South","West"].map(r=>[r,r]),state.region)+'</div></section>';
+   if(state.region==="All")h+=chartHTML(charts.find(c=>c.id==="regional-index"));
+   h+=charts.filter(c=>c.tab==="regions"&&c.cat&&(state.region==="All"||c.cat===state.region)).map(chartHTML).join("");
+ }
+ if(state.tab==="privacy")h=privacyHTML();
+ if(state.tab==="data")h=dataHTML();
+ $("#main").innerHTML=h;
+ document.querySelectorAll("[data-tab]").forEach(b=>{const on=b.dataset.tab===state.tab;b.classList.toggle("active",on);b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1;});
+ if(state.tab==="privacy"){
+   $("#inspector").innerHTML='<div class="mini-title">Privacy rules</div><h3>Separate from the survey results</h3><p class="small">California’s changes begin January 1, 2027. South Korea published its AI agent guidance on December 28, 2026. These policy summaries are not measurements from the small-business survey.</p>';
+ }else renderInspector();
+}
+function firstForTab(){
+ let list=charts.filter(c=>c.tab===state.tab);
+ if(state.tab==="segments")list=list.filter(c=>c.cat===state.segment);
+ if(state.tab==="regions"&&state.region!=="All")list=list.filter(c=>c.cat===state.region);
+ if(list[0])state.selected=list[0].rows[0].ids[0];
+}
+function switchTab(t){state.tab=t;firstForTab();render();}
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)switchTab(b.dataset.tab);});
+$("#tabs").addEventListener("keydown",e=>{
+ if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;
+ const tabs=[...document.querySelectorAll("[data-tab]")];let i=tabs.findIndex(t=>t.dataset.tab===state.tab);
+ i=(i+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;switchTab(tabs[i].dataset.tab);tabs[i].focus();e.preventDefault();
+});
+$("#main").addEventListener("click",e=>{
+ const control=e.target.closest("[data-control]");
+ if(control){state[control.dataset.control]=control.dataset.value;if(state.tab!=="privacy")firstForTab();render();return;}
+ const bar=e.target.closest("[data-obs]");
+ if(bar){
+   state.selected=Number(bar.dataset.obs);renderInspector();
+   document.querySelectorAll(".bar-row").forEach(b=>{
+     const c=charts.find(c=>c.id===b.dataset.chartid);
+     const row=c&&c.rows.find(r=>r.ids.find(x=>x!==null)===Number(b.dataset.obs));
+     const on=!!(row&&row.ids.includes(state.selected));
+     b.classList.toggle("selected",on);b.setAttribute("aria-pressed",String(on));
+   });
+   if(window.matchMedia("(max-width:900px)").matches)$("#inspector").scrollIntoView({behavior:"smooth",block:"nearest"});
+   return;
+ }
+ const page=e.target.closest("[data-page]");
+ if(page){state.page+=Number(page.dataset.page);$("#table-area").innerHTML=tableHTML();return;}
+ if(e.target.closest("#export-filtered"))download(filtered(),"metroiq-q4-2026-filtered-figures.csv");
+});
+$("#main").addEventListener("change",e=>{
+ const t=e.target;
+ if(t.dataset.sort){state.sort[t.dataset.sort]=t.value;render();}
+ if(t.dataset.check!==undefined){state.checks[Number(t.dataset.check)]=t.checked;$("#check-count").textContent=state.checks.filter(Boolean).length+" / 5";}
+ if(t.id==="topic"){state.topic=t.value;state.page=0;$("#table-area").innerHTML=tableHTML();}
+ if(t.id==="table-sort"){state.tableSort=t.value;state.page=0;$("#table-area").innerHTML=tableHTML();}
+});
+$("#main").addEventListener("input",e=>{if(e.target.id==="query"){state.query=e.target.value;state.page=0;$("#table-area").innerHTML=tableHTML();}});
+firstForTab();render();
+</script>
+</body></html>

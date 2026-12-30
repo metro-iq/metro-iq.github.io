@@ -32,6 +32,7 @@
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 14px; padding: 22px; transition: border-color 0.15s, transform 0.15s;
     }
+    .card + .card { margin-top: 16px; }
     .card:hover { border-color: var(--primary); transform: translateY(-1px); }
     .meta { font-size: 12px; color: var(--primary); font-weight: 600; margin-bottom: 6px; }
     .card h2 { margin: 0 0 8px; font-size: 20px; }
@@ -44,7 +45,18 @@
   <main class="wrap">
     <div class="eyebrow"><span class="dot"></span> MetroIQ · Public Research &amp; Interactive Data</div>
     <h1>MetroIQ Insights</h1>
-    <p class="sub">Interactive visualizations and empirical briefings built from open datasets.</p>
+    <p class="sub">Interactive visualizations and empirical briefings built from open research and published data.</p>
+
+    <a class="card" href="./us-small-business-ai-control/">
+      <div class="meta">DECEMBER 2026 · RESEARCH BRIEF &amp; INTERACTIVE DASHBOARD</div>
+      <h2>AI is already in the small business. Who controls what it does next?</h2>
+      <p>Explore the Q4 2026 Small Business Index, AI adoption and workforce plans, and practical questions about privacy and control as teams connect new AI tools.</p>
+      <div class="stats">
+        <span class="pill">751 survey participants</span>
+        <span class="pill">161 published figures</span>
+        <span class="pill">7 interactive views</span>
+      </div>
+    </a>
 
     <a class="card" href="./us-small-business-ai-complaints/">
       <div class="meta">DECEMBER 2026 · INTERACTIVE DASHBOARD</div>
